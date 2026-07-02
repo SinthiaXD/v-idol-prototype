@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>V-Idol Studio - 选择账号</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f2f2f7;--bg1:#fff;--bg3:#f0f0f6;
+  --border:#e4e4ee;--border2:#d0d0e6;
+  --text:#1a1a2e;--text2:#52527a;--text3:#9898b8;
+  --purple:#7c3aed;--purpleL:#6d28d9;--purpleDim:rgba(124,58,237,.08);
+  --blue:#2563eb;--blueDim:rgba(37,99,235,.1);
+  --green:#16a34a;--greenDim:rgba(22,163,74,.1);
+  --amber:#d97706;--amberDim:rgba(217,119,6,.1);
+  --r:10px;--rs:6px;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB',sans-serif;
+  background:var(--bg1);color:var(--text);font-size:13px;height:100vh;overflow:hidden}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  padding:7px 15px;border-radius:var(--rs);font-size:12px;font-weight:600;
+  cursor:pointer;border:none;font-family:inherit;transition:.15s;white-space:nowrap}
+.bp{background:var(--purple);color:#fff}.bp:hover{background:var(--purpleL)}
+.bgh{background:transparent;color:var(--text2);border:1px solid var(--border)}.bgh:hover{background:var(--bg3)}
+.sm{padding:5px 12px;font-size:11px}
+
+/* Landing */
+.page{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:36px}
+.lnd-brand{text-align:center}
+.lnd-brand h1{font-size:30px;font-weight:800;letter-spacing:-.5px}
+.lnd-brand p{font-size:13px;color:var(--text3);margin-top:6px}
+.model-cards{display:flex;gap:22px}
+.mc{background:var(--bg1);border:1.5px solid var(--border);border-radius:14px;
+  width:180px;overflow:hidden;cursor:default;transition:.2s}
+.mc:hover{border-color:var(--border2);box-shadow:0 6px 24px rgba(0,0,0,.08)}
+.mc-photo{width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:56px}
+img.mc-photo{object-fit:cover;display:block}
+.mc-info{padding:13px}
+.mc-name{font-size:14px;font-weight:700;margin-bottom:11px}
+.mc-btns{display:flex;flex-direction:column;gap:7px}
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="lnd-brand">
+    <h1>V-Idol Studio</h1>
+    <p>请选择账号</p>
+  </div>
+  <div class="model-cards" id="model-cards"></div>
+</div>
+
+<script>
+const MODELS = [
+  {id:1, name:'咔咔AI写真', acct:'@xhsstyle_xixi', img:'img/1040g2jo320ivk972m8605qgg0q20g40387e3ng0.webp', grad:'linear-gradient(160deg,#7c3aed,#ec4899)', av:'👗'},
+  {id:2, name:'琴洞弦', acct:'@style_yuanyuan', img:'img/clipboard-2026-07-01T08-20-27-825Z-64087304.png', grad:'linear-gradient(160deg,#0ea5e9,#38bdf8)', av:'✨'},
+];
+
+document.getElementById('model-cards').innerHTML = MODELS.map(m => {
+  const photo = m.img
+    ? `<img class="mc-photo" src="${m.img}" alt="${m.name}">`
+    : `<div class="mc-photo" style="background:${m.grad}">${m.av}</div>`;
+  return `
+  <div class="mc">
+    ${photo}
+    <div class="mc-info">
+      <div class="mc-name">${m.name}</div>
+      <div class="mc-btns">
+        <button class="btn bp" style="width:100%" onclick="enterWs(${m.id})">生成图文内容</button>
+        <button class="btn bgh sm" style="width:100%" onclick="window.location.href='s5-model-manage.html?model='+${m.id}">模特管理</button>
+      </div>
+    </div>
+  </div>`;
+}).join('');
+
+function enterWs(mid) {
+  window.location.href = 's2-workspace.html?model=' + mid;
+}
+</script>
+</body>
+</html>
