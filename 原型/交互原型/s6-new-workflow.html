@@ -524,7 +524,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); }
       inputs.forEach(function(inp){
         var bg = kindColor[inp.kind] || '#6b7280';
         h += '<div style="font-size:10px;padding:3px 6px;background:var(--bg3);border-radius:4px;margin-bottom:2px;display:flex;align-items:center;gap:6px">'
-          + '<span style="color:var(--text2)">' + inp.id + '</span>'
+          + '<span style="color:var(--text2)">' + inp.id.replace('n','') + '</span>'
           + '<span style="font-weight:700;color:var(--text)">' + inp.title + '</span>'
           + '<span style="margin-left:auto;font-size:9px;padding:1px 5px;border-radius:4px;color:#fff;background:' + bg + '">' + (KIND_LABEL[inp.kind]||inp.kind) + '</span>'
           + '</div>';
@@ -535,7 +535,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); }
       outputs.forEach(function(out){
         var bg = kindColor[out.kind] || '#6b7280';
         h += '<div style="font-size:10px;padding:3px 6px;background:var(--bg3);border-radius:4px;margin-bottom:2px;display:flex;align-items:center;gap:6px">'
-          + '<span style="color:var(--text2)">' + out.id + '</span>'
+          + '<span style="color:var(--text2)">' + out.id.replace('n','') + '</span>'
           + '<span style="font-weight:700;color:var(--text)">' + out.title + '</span>'
           + '<span style="margin-left:auto;font-size:9px;padding:1px 5px;border-radius:4px;color:#fff;background:' + bg + '">' + (KIND_LABEL[out.kind]||out.kind) + '</span>'
           + '</div>';
@@ -968,7 +968,7 @@ function renderWfInspector(id) {
   bodyHtml += `
     <div class="wfi-save-hint" id="wf-save-hint">已更新</div>`;
 
-  if (n.kind !== 'model' && n.kind !== 'sample') bodyHtml += buildGenIOLegend(n, id);
+  if (n.kind !== 'model' && n.kind !== 'sample') bodyHtml = buildGenIOLegend(n, id) + '<div style="border-top:1px solid var(--border);margin:14px 0 10px"></div>' + bodyHtml;
   document.getElementById('wf-insp').style.display = '';
   document.getElementById('wf-insp').innerHTML = `
     <div class="wfi-hd">
