@@ -41,49 +41,103 @@ body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans G
 .bs{background:var(--bg3);color:var(--text);border:1px solid var(--border2)}.bs:hover{border-color:var(--purple)}
 .bgh{background:transparent;color:var(--text2);border:1px solid var(--border)}.bgh:hover{background:var(--bg3)}
 .sm{padding:5px 12px;font-size:11px}
+.btn:disabled{opacity:.4;cursor:default;pointer-events:none}
 
-/* Workspace */
-.ws-body{flex:1;overflow-y:auto;padding:18px 22px}
+/* Stepper */
+.stepper{display:flex;align-items:center;justify-content:center;gap:0;
+  padding:16px 20px 14px;background:var(--bg1);border-bottom:1px solid var(--border);flex-shrink:0}
+.step{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;
+  color:var(--text3);cursor:default;transition:.15s;white-space:nowrap}
+.step.active{color:var(--purple);cursor:default}
+.step.done{color:var(--green);cursor:pointer}
+.step.done:hover{color:#15803d}
+.step-num{width:22px;height:22px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;
+  background:var(--bg3);color:var(--text3);transition:.15s;flex-shrink:0}
+.step.active .step-num{background:var(--purple);color:#fff}
+.step.done .step-num{background:var(--green);color:#fff}
+.step-line{width:40px;height:1.5px;background:var(--border2);margin:0 10px;flex-shrink:0}
+.step-line.done{background:var(--green)}
+
+/* Step Content */
+.step-body{flex:1;overflow-y:auto;padding:18px 22px}
 .sec-hd{display:flex;align-items:center;margin-bottom:11px}
 .sec-hd h3{font-size:13px;font-weight:700}
 .sec-link{margin-left:auto;font-size:13px;color:var(--purple);cursor:pointer;font-weight:600}
 .sec-link:hover{text-decoration:underline}
-.tpl-row{display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap}
-.tc{background:var(--bg1);border:1.5px solid var(--border);border-radius:var(--r);
-  width:120px;height:110px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s;flex-shrink:0;position:relative}
-.tc:hover{border-color:var(--purple);background:var(--purpleDim)}
-.tc-name{padding:8px 12px;font-size:13px;font-weight:600;text-align:center}
-.tc-add{border-style:dashed;border-color:var(--border2);flex-direction:column;gap:5px;
-  color:var(--text3);height:110px;display:flex;justify-content:center;align-items:center}
-.tc-add:hover{border-color:var(--purple);color:var(--purple);background:var(--purpleDim)}
+
+/* Step 1: Image Grid */
+.date-group{margin-bottom:16px}
+.date-hd{font-size:12px;font-weight:700;color:var(--text2);margin-bottom:8px;padding-left:2px}
 .lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:9px}
-.imgc{border-radius:var(--r);overflow:hidden;cursor:pointer;border:2px solid transparent;transition:.15s;position:relative}
-.imgc:hover{border-color:var(--border2)}.imgc.on{border-color:var(--green)}
+.load-more{text-align:center;padding:16px 0 8px}
+.load-more-btn{padding:8px 24px;border-radius:20px;border:1.5px solid var(--border2);
+  background:var(--bg1);color:var(--text2);font-size:12px;font-weight:600;cursor:pointer;
+  font-family:inherit;transition:.15s}
+.load-more-btn:hover{border-color:var(--purple);color:var(--purple);background:var(--purpleDim)}
+.imgc{border-radius:var(--r);overflow:hidden;cursor:pointer;border:2px solid transparent;transition:.15s;position:relative;background:var(--bg1)}
+.imgc:hover{border-color:var(--border2)}
+.imgc.sel{border-color:var(--green)}
 .img-th{aspect-ratio:3/4;width:100%;display:flex;align-items:center;justify-content:center;font-size:28px;position:relative}
 img.img-cover{width:100%;height:100%;object-fit:cover;display:block;position:absolute;top:0;left:0;cursor:zoom-in}
 .img-ft{background:var(--bg1);padding:5px 8px;display:flex;align-items:center}
-.img-src{font-size:10px;color:var(--text3);line-height:1.6}
-.chk{width:18px;height:18px;border-radius:50%;
-  background:var(--green);color:#fff;display:none;align-items:center;justify-content:center;
+.img-src{font-size:10px;color:var(--text3);line-height:1.6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+.sel-chk{width:18px;height:18px;border-radius:50%;
+  background:#d0d0d6;color:#fff;display:flex;align-items:center;justify-content:center;
   font-size:9px;font-weight:700;flex-shrink:0;margin-left:auto}
-.imgc.on .chk{display:flex}
-.photo-editing .imgc .chk{display:flex;background:#d0d0d6;color:var(--text2)}
-.photo-editing .imgc.on .chk{display:flex;background:var(--green);color:#fff}
+.imgc.sel .sel-chk{background:var(--green)}
+.photo-editing .imgc .sel-chk{background:#d0d0d6;color:var(--text2)}
+.photo-editing .imgc.sel .sel-chk{background:var(--green);color:#fff}
+.photo-editing .imgc .img-del{display:flex}
+.img-del{position:absolute;top:4px;right:4px;width:18px;height:18px;border-radius:50%;
+  background:#ef4444;color:#fff;display:none;align-items:center;justify-content:center;
+  font-size:10px;line-height:1;cursor:pointer;border:none;transition:.15s;z-index:2}
+.img-del:hover{background:#dc2626}
 .del-bar{background:var(--bg1);border-top:1px solid var(--border);
-  padding:11px 22px;display:none;align-items:center;gap:14px;justify-content:flex-end;
+  padding:11px 22px;display:none;align-items:center;gap:14px;
   box-shadow:0 -2px 12px rgba(0,0,0,.05);flex-shrink:0}
 .del-bar.on{display:flex}
 .del-bar-hint{font-size:12px;color:var(--text2);margin-right:auto}
 .del-bar-hint b{color:var(--text)}
-.wf-tag{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);
-  background:rgba(22,163,74,.88);color:#fff;font-size:9px;font-weight:700;
-  padding:2px 9px;border-radius:10px;white-space:nowrap;pointer-events:none}
+
+/* Step 2: Look photo grid (same layout as step 1) */
+.look-empty{text-align:center;padding:40px 20px;color:var(--text3)}
+.look-empty-icon{font-size:36px;margin-bottom:8px}
+.look-empty-text{font-size:13px}
+
+/* Step 3: Workflow cards */
+.wf-grid{display:flex;gap:10px;flex-wrap:wrap}
+.wf-card{background:var(--bg1);border:2px solid var(--border);border-radius:var(--r);
+  width:130px;height:110px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:.2s;flex-shrink:0;position:relative}
+.wf-card:hover{border-color:var(--purple);background:var(--purpleDim)}
+.wf-card.sel{border-color:var(--purple);background:var(--purpleDim)}
+.wf-card-name{padding:8px 12px;font-size:13px;font-weight:600;text-align:center}
+.wf-card.sel .sel-chk{background:var(--green)}
+.wf-empty{text-align:center;padding:48px 20px;color:var(--text3)}
+.wf-empty-icon{font-size:36px;margin-bottom:10px}
+.wf-empty-text{font-size:13px}
+
+/* Step 4: Result */
+.result-loading{text-align:center;color:var(--text3)}
+.result-spinner{width:48px;height:48px;border:4px solid var(--border2);border-top-color:var(--purple);
+  border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 16px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.result-loading-text{font-size:14px;font-weight:600;color:var(--text2);margin-bottom:6px}
+.result-loading-sub{font-size:11px}
+.result-img-wrap{border-radius:var(--r);overflow:hidden;
+  box-shadow:0 4px 20px rgba(0,0,0,.1);cursor:zoom-in;display:flex;align-items:center;justify-content:center}
+.result-img-wrap img{max-width:60vw;max-height:50vh;width:auto;height:auto;object-fit:contain;display:block;background:#f5f5f5}
+.result-info{text-align:center;margin-top:14px;font-size:12px;color:var(--text2)}
+
+/* Bottom Bar */
 .fab{background:var(--bg1);border-top:1px solid var(--border);
-  padding:11px 22px;display:none;align-items:center;gap:14px;justify-content:flex-end;
+  padding:11px 22px;display:flex;align-items:center;justify-content:center;gap:14px;
   box-shadow:0 -2px 12px rgba(0,0,0,.05);flex-shrink:0}
-.fab.on{display:flex}
-.fab-hint{font-size:12px;color:var(--text2);margin-right:auto}
-.fab-hint b{color:var(--text)}
+.fab .btn-next-main{padding:10px 28px;font-size:14px}
+.fab-left{margin-right:auto;display:flex;gap:8px}
+.fab-right{margin-left:auto;display:flex;gap:8px}
+
 /* Lightbox */
 .lb{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.85);
   display:none;align-items:center;justify-content:center;cursor:zoom-out}
@@ -96,30 +150,18 @@ img.img-cover{width:100%;height:100%;object-fit:cover;display:block;position:abs
 .lb-actions{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
 .lb-act{background:rgba(255,255,255,.15);color:#fff;border:none;padding:8px 16px;border-radius:6px;font-size:12px;cursor:pointer;font-family:inherit;transition:.15s;display:flex;align-items:center;gap:5px}
 .lb-act:hover{background:rgba(255,255,255,.3)}
-/* Workflow modal */
+
+/* Confirm modal */
 .modal-overlay{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.4);
   display:none;align-items:center;justify-content:center}
 .modal-overlay.show{display:flex}
 .modal{background:var(--bg1);border-radius:var(--r);padding:20px 24px;
-  box-shadow:0 4px 24px rgba(0,0,0,.12);min-width:260px}
+  box-shadow:0 4px 24px rgba(0,0,0,.12);min-width:280px;max-width:380px}
 .modal h4{font-size:14px;font-weight:700;margin-bottom:6px}
 .modal .sub{font-size:11px;color:var(--text3);margin-bottom:16px}
-.modal-opt{display:flex;flex-direction:column;gap:8px}
-.modal-opt .mo{border:1.5px solid var(--border);border-radius:var(--rs);
-  padding:10px 14px;font-size:13px;font-weight:600;cursor:pointer;text-align:center;
-  transition:.15s}
-.modal-opt .mo:hover{border-color:var(--purple);background:var(--purpleDim);color:var(--purple)}
-.tc-del{position:absolute;top:4px;right:4px;width:18px;height:18px;border-radius:50%;
-  background:#ef4444;color:#fff;display:none;align-items:center;justify-content:center;
-  font-size:10px;line-height:1;cursor:pointer;border:none;transition:.15s}
-.tc-del:hover{background:#dc2626}
-.editing .tc-del{display:flex}
-/* photo editing */
-.photo-editing .imgc .img-del{display:flex}
-.img-del{position:absolute;top:4px;right:4px;width:18px;height:18px;border-radius:50%;
-  background:#ef4444;color:#fff;display:none;align-items:center;justify-content:center;
-  font-size:10px;line-height:1;cursor:pointer;border:none;transition:.15s;z-index:2}
-.img-del:hover{background:#dc2626}
+.modal-acts{display:flex;gap:8px;justify-content:flex-end}
+.bdanger{background:#ef4444;color:#fff}.bdanger:hover{background:#dc2626}
+
 /* Upload modal */
 .upload-overlay{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.4);
   display:none;align-items:center;justify-content:center}
@@ -142,6 +184,13 @@ img.img-cover{width:100%;height:100%;object-fit:cover;display:block;position:abs
 .upload-preview-item .rm{position:absolute;top:2px;right:2px;width:16px;height:16px;border-radius:50%;
   background:rgba(0,0,0,.55);color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center;
   cursor:pointer;border:none;line-height:1}
+
+/* Toast */
+.toast-container{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{background:#1a1a2e;color:#fff;padding:10px 20px;border-radius:8px;font-size:12px;box-shadow:0 4px 16px rgba(0,0,0,.25);animation:toastIn .3s ease;pointer-events:auto;display:flex;align-items:center;gap:8px}
+.toast-link{color:#93c5fd;cursor:pointer;font-weight:600;text-decoration:underline}
+.toast-link:hover{color:#bfdbfe}
+@keyframes toastIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 </style>
 </head>
 <body>
@@ -151,37 +200,51 @@ img.img-cover{width:100%;height:100%;object-fit:cover;display:block;position:abs
     <div class="hdr-logo" onclick="window.location.href='s1-landing.html'">V-Idol Studio</div>
     <div class="hdr-sep">›</div>
     <div class="hdr-bc">
-      <span id="ws-model-name" class="bc-lnk"></span>
-      <span class="muted bc-lnk" id="ws-bc-ws">· 生成图文内容</span>
+      <span class="bc-lnk" onclick="window.location.href='s1-landing.html'">咔咔AI写真</span>
+      <span class="muted bc-lnk">· 生成图文内容</span>
     </div>
     <div class="hdr-r">
-      <button class="btn bgh sm" onclick="window.location.href='s1-landing.html'">切换账号</button>
+      <button class="btn sm" style="background:#16a34a;color:#fff" onclick="window.location.href='s9-content-manage.html'">内容管理</button>
     </div>
   </div>
-  <div class="ws-body">
-    <div class="sec-hd">
-      <h3>工作流</h3>
-      <span class="sec-link" id="tpl-manage" onclick="toggleEdit()">管理</span>
+
+  <!-- Step Indicator -->
+  <div class="stepper" id="stepper">
+    <div class="step active" id="step-ind-1" onclick="goStep(1)">
+      <span class="step-num">1</span>选择样片
     </div>
-    <div class="tpl-row" id="tpl-row"></div>
-    <div class="sec-hd">
-      <h3>样图图库</h3>
-      <span class="sec-link" id="photo-manage" onclick="togglePhotoEdit()">管理</span>
+    <div class="step-line" id="step-line-1"></div>
+    <div class="step" id="step-ind-2" onclick="goStep(2)">
+      <span class="step-num">2</span>选择模特妆造
     </div>
-    <div class="lib-grid" id="lib-grid"></div>
+    <div class="step-line" id="step-line-2"></div>
+    <div class="step" id="step-ind-3" onclick="goStep(3)">
+      <span class="step-num">3</span>选择工作流
+    </div>
+    <div class="step-line" id="step-line-3"></div>
+    <div class="step" id="step-ind-4" onclick="goStep(4)">
+      <span class="step-num">4</span>生成结果
+    </div>
   </div>
-  <div class="fab" id="fab">
-    <div class="fab-hint">已选 <b id="fab-cnt">0</b> 张参考图</div>
-    <button class="btn bs sm" onclick="selImg(null)">取消选择</button>
-    <button class="btn bp" onclick="goWorkflow()">代入工作流 →</button>
-  </div>
+
+  <!-- Step Content -->
+  <div class="step-body" id="step-body"></div>
+
+  <!-- Delete Bar -->
   <div class="del-bar" id="del-bar">
     <div class="del-bar-hint">已选 <b id="del-cnt">0</b> 张</div>
     <button class="btn bs sm" onclick="clearDelSelection()">取消选择</button>
     <button class="btn bp sm" style="background:#ef4444" onclick="deleteSelected()">删除所选</button>
   </div>
+
+  <!-- Bottom Bar -->
+  <div class="fab" id="fab">
+    <button class="btn bs sm" id="btn-back" onclick="prevStep()" style="display:none">上一步</button>
+    <button class="btn bp btn-next-main" id="btn-next" onclick="nextStep()" disabled>下一步 →</button>
+  </div>
 </div>
 
+<!-- Lightbox -->
 <div class="lb" id="lb" onclick="closeLb()">
   <div class="lb-close" onclick="closeLb();event.stopPropagation()">✕</div>
   <img id="lb-img" src="" alt="" onclick="event.stopPropagation()">
@@ -191,11 +254,17 @@ img.img-cover{width:100%;height:100%;object-fit:cover;display:block;position:abs
   </div>
 </div>
 
-<div class="modal-overlay" id="wf-modal" onclick="closeWfModal()">
+<div class="toast-container" id="toast-container"></div>
+
+<!-- Delete Confirm Modal -->
+<div class="modal-overlay" id="del-confirm-overlay" onclick="closeDelConfirm()">
   <div class="modal" onclick="event.stopPropagation()">
-    <h4>选择工作流模板</h4>
-    <div class="sub">请选择要使用的工作流</div>
-    <div class="modal-opt" id="wf-modal-opts"></div>
+    <h4>删除样图</h4>
+    <div class="sub" id="del-confirm-sub">确定删除所选样图吗？</div>
+    <div class="modal-acts">
+      <button class="btn bs sm" onclick="closeDelConfirm()">取消</button>
+      <button class="btn bdanger sm" onclick="confirmDelete()">确认删除</button>
+    </div>
   </div>
 </div>
 
@@ -223,71 +292,173 @@ img.img-cover{width:100%;height:100%;object-fit:cover;display:block;position:abs
 </div>
 
 <script>
+// ── Data ──
 const MODELS = [
-  {id:1, name:'咔咔AI写真', acct:'@xhsstyle_xixi', img:'img/1040g2jo320ivk972m8605qgg0q20g40387e3ng0.webp', grad:'linear-gradient(160deg,#7c3aed,#ec4899)', av:'👗'},
-  {id:2, name:'琴洞弦', acct:'@style_yuanyuan', img:'img/clipboard-2026-07-01T08-20-27-825Z-64087304.png', grad:'linear-gradient(160deg,#0ea5e9,#38bdf8)', av:'✨'},
+  { id:1, name:'咔咔AI写真',
+    img:'img/1040g2jo320ivk972m8605qgg0q20g40387e3ng0.webp',
+    grad:'linear-gradient(160deg,#7c3aed,#ec4899)',
+    makeupLooks: [
+      { id:101, name:'日常通勤妆', photos: [
+        {src:'img/Gemini_Generated_Image_n3z21hn3z21hn3z2.png', name:'全视图'},
+        {src:'img/三视图.png', name:'全视图'},
+        {src:'img/Gemini_Generated_Image_n3z21hn3z21hn3z2.png', name:'全视图'},
+        {src:'img/三视图.png', name:'全视图'},
+        {src:'img/Gemini_Generated_Image_n3z21hn3z21hn3z2.png', name:'全视图'},
+      ], workflows: [
+        {id:1, name:'都市街拍'}, {id:2, name:'中式古典'},
+      ]},
+      { id:102, name:'约会甜心妆', photos: [
+        {src:'img/三视图.png', name:'三视图'},
+        {src:'img/Gemini_Generated_Image_n3z21hn3z21hn3z2.png', name:'三视图'},
+        {src:'img/Gemini_Generated_Image_n3z21hn3z21hn3z2.png', name:'三视图'},
+      ], workflows: [
+        {id:3, name:'都市街拍'},
+      ]},
+      { id:103, name:'舞台烟熏妆', photos: [], workflows: [] },
+    ]
+  },
+  { id:2, name:'琴洞弦',
+    img:'img/clipboard-2026-07-01T08-20-27-825Z-64087304.png',
+    grad:'linear-gradient(160deg,#0ea5e9,#38bdf8)',
+    makeupLooks: []
+  },
 ];
-const TPLS = [
-  {id:1, name:'都市街拍', grad:'linear-gradient(160deg,#1a1a2e,#312e81)', av:'🏙️'},
-  {id:2, name:'古典国风', grad:'linear-gradient(160deg,#7c2d12,#9a3412)', av:'🏮'},
-];
-const SAMPLE_IMGS = ['img/样图1.jpg','img/样图2.jpg','img/样图3.jpg'];
-let IMGS = [
-  {id:1,  img:SAMPLE_IMGS[0], e:'👗', bg:'linear-gradient(160deg,#1e1b4b,#4c1d95)', lk:'2.3k', src:'@outfit_daily'},
-  {id:2,  img:SAMPLE_IMGS[1], e:'🧥', bg:'linear-gradient(160deg,#064e3b,#065f46)', lk:'1.8k', src:'@style_ootd'},
-  {id:3,  img:SAMPLE_IMGS[2], e:'👔', bg:'linear-gradient(160deg,#1e3a5f,#1e40af)', lk:'3.1k', src:'@fashion_inspo'},
-  {id:4,  img:SAMPLE_IMGS[0], e:'🥻', bg:'linear-gradient(160deg,#4a1942,#7e1d6c)', lk:'4.5k', src:'@outfit_daily'},
-  {id:5,  img:SAMPLE_IMGS[1], e:'🩱', bg:'linear-gradient(160deg,#7c2d12,#9a3412)', lk:'1.2k', src:'@style_ootd'},
-  {id:6,  img:SAMPLE_IMGS[2], e:'🧣', bg:'linear-gradient(160deg,#1f2937,#374151)', lk:'2.8k', src:'@fashion_inspo'},
-  {id:7,  img:SAMPLE_IMGS[0], e:'👘', bg:'linear-gradient(160deg,#701a75,#a21caf)', lk:'5.2k', src:'@outfit_daily'},
-  {id:8,  img:SAMPLE_IMGS[1], e:'🩴', bg:'linear-gradient(160deg,#78350f,#92400e)', lk:'980',  src:'@style_ootd'},
-  {id:9,  img:SAMPLE_IMGS[2], e:'🧤', bg:'linear-gradient(160deg,#14532d,#166534)', lk:'1.5k', src:'@fashion_inspo'},
-  {id:10, img:SAMPLE_IMGS[0], e:'👠', bg:'linear-gradient(160deg,#831843,#9d174d)', lk:'3.7k', src:'@outfit_daily'},
-  {id:11, img:SAMPLE_IMGS[1], e:'🎩', bg:'linear-gradient(160deg,#1e1b4b,#312e81)', lk:'2.1k', src:'@style_ootd'},
-  {id:12, img:SAMPLE_IMGS[2], e:'💼', bg:'linear-gradient(160deg,#0f172a,#1e293b)', lk:'1.9k', src:'@fashion_inspo'},
-];
-let nextImgId = 13;
 
-// Read model from URL
-const params = new URLSearchParams(window.location.search);
-const modelId = parseInt(params.get('model')) || 1;
-let curModel = MODELS.find(m => m.id === modelId) || MODELS[0];
-let selId    = null;
-let pendingImgId = null;
-let editing  = false;
+const SAMPLE_IMGS = ['img/样图1.jpg','img/样图2.jpg','img/样图3.jpg'];
+const BG_GRADS = [
+  'linear-gradient(160deg,#1e1b4b,#4c1d95)',
+  'linear-gradient(160deg,#064e3b,#065f46)',
+  'linear-gradient(160deg,#1e3a5f,#1e40af)',
+  'linear-gradient(160deg,#4a1942,#7e1d6c)',
+  'linear-gradient(160deg,#7c2d12,#9a3412)',
+  'linear-gradient(160deg,#1f2937,#374151)',
+  'linear-gradient(160deg,#701a75,#a21caf)',
+  'linear-gradient(160deg,#78350f,#92400e)',
+  'linear-gradient(160deg,#14532d,#166534)',
+  'linear-gradient(160deg,#831843,#9d174d)',
+  'linear-gradient(160deg,#0f172a,#1e293b)',
+];
+const SOURCES = ['@outfit_daily','@style_ootd','@fashion_inspo','@trend_look','@daily_wear','@chic_style'];
+
+// Generate images: ~20 days, 5-7 per day
+let IMGS = [];
+let nextImgId = 1;
+(function buildImgs() {
+  var dates = [];
+  var d = new Date('2026-07-06');
+  for (var i = 0; i < 20; i++) {
+    var ds = d.toISOString().split('T')[0];
+    // Skip some days to create gaps (more realistic)
+    if (i % 3 !== 2) dates.push(ds);
+    d.setDate(d.getDate() - 1);
+  }
+  dates.forEach(function(date) {
+    var count = 5 + Math.floor(Math.random() * 3); // 5-7 per day
+    for (var j = 0; j < count; j++) {
+      IMGS.push({
+        id: nextImgId++,
+        date: date,
+        img: SAMPLE_IMGS[j % 3],
+        bg: BG_GRADS[j % BG_GRADS.length],
+        src: SOURCES[j % SOURCES.length]
+      });
+    }
+  });
+})();
+
+// ── State ──
+let step = 1;
+let selImgId = null;
+let selModelId = null;
+let selLookId = null;
+let selLookImg = null; // index of selected photo within the look
+let selWfId = null;
 let photoEditing = false;
 let delSelected = new Set();
+let visibleDays = 3;
 
-document.getElementById('ws-model-name').textContent = curModel.name;
+// ── Init ──
+renderAll();
 
-// Breadcrumb clicks
-document.getElementById('ws-model-name').addEventListener('click', () => {
-  window.location.href = 's1-landing.html';
-});
-document.getElementById('ws-bc-ws').addEventListener('click', () => {
-  window.location.href = 's2-workspace.html?model=' + curModel.id;
-});
-
-// Init
-renderTpls();
-renderLib();
-
-function renderTpls() {
-  document.getElementById('tpl-row').innerHTML =
-    TPLS.map(t => `
-      <div class="tc" onclick="${editing ? '' : (t.id <= 2 ? 'selId=IMGS[0].id;goWorkflow()' : `alert('新建工作流模板')`)}">
-        <button class="tc-del" onclick="deleteTpl(${t.id});event.stopPropagation()">✕</button>
-        <div class="tc-name">${t.name}</div>
-      </div>`).join('') +
-    `<div class="tc tc-add" onclick="window.location.href='s6-new-workflow.html'">
-      <span style="font-size:22px">+</span>
-      <span style="font-size:11px">新建</span>
-    </div>`;
-  if (editing) document.getElementById('tpl-row').classList.add('editing');
-  else document.getElementById('tpl-row').classList.remove('editing');
+function renderAll() {
+  var body = document.getElementById('step-body');
+  if (step === 4) {
+    body.style.display = 'flex';
+    body.style.alignItems = 'center';
+    body.style.justifyContent = 'center';
+  } else {
+    body.style.display = '';
+    body.style.alignItems = '';
+    body.style.justifyContent = '';
+  }
+  renderStepper();
+  renderStepContent();
+  renderFab();
 }
 
-function renderLib() {
+// ── Stepper ──
+function renderStepper() {
+  for (var s = 1; s <= 4; s++) {
+    var ind = document.getElementById('step-ind-' + s);
+    if (!ind) continue;
+    ind.classList.remove('active', 'done');
+    if (s === step) ind.classList.add('active');
+    else if (s < step) ind.classList.add('done');
+  }
+  for (var l = 1; l <= 3; l++) {
+    var line = document.getElementById('step-line-' + l);
+    if (!line) continue;
+    if (l < step) line.classList.add('done');
+    else line.classList.remove('done');
+  }
+}
+
+function goStep(s) {
+  // Only allow going to completed steps or current+1
+  if (s === step) return;
+  if (s < step) { step = s; renderAll(); return; }
+  if (s === step + 1 && canAdvance()) { step = s; renderAll(); return; }
+}
+
+function canAdvance() {
+  if (step === 1) return selImgId !== null;
+  if (step === 2) return selModelId !== null && selLookId !== null && selLookImg !== null;
+  if (step === 3) return selWfId !== null;
+  return false;
+}
+
+function prevStep() {
+  if (genLoading) return;
+  if (step > 1) {
+    if (step === 4) { genResult = null; genLoading = false; }
+    step--;
+    renderAll();
+  }
+}
+
+function nextStep() {
+  if (step === 3 && selWfId !== null) {
+    // Generate and go to step 4
+    step = 4;
+    genResults();
+    renderAll();
+    return;
+  }
+  if (canAdvance() && step < 4) { step++; renderAll(); }
+}
+
+// ── Step Content ──
+function renderStepContent() {
+  var el = document.getElementById('step-body');
+  if (step === 1) el.innerHTML = renderStep1();
+  else if (step === 2) el.innerHTML = renderStep2();
+  else if (step === 3) el.innerHTML = renderStep3();
+  else if (step === 4) el.innerHTML = renderStep4();
+}
+
+// Step 1: Image Grid
+function renderStep1() {
+  var gridClass = 'lib-grid' + (photoEditing ? ' photo-editing' : '');
   var addHtml = '<div class="imgc" style="border:2px dashed var(--border2);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;cursor:pointer;background:#fff;color:var(--text3)"'
     + ' onmouseenter="this.style.color=\'var(--purple)\';this.style.background=\'var(--purpleDim)\'"'
     + ' onmouseleave="this.style.color=\'var(--text3)\';this.style.background=\'#fff\'"'
@@ -296,217 +467,350 @@ function renderLib() {
     + '<span style="font-size:11px">添加样图</span>'
     + '</div>';
 
-  document.getElementById('lib-grid').innerHTML = addHtml + IMGS.map(function(img) {
-    var isSel = delSelected.has(img.id);
-    var chk = photoEditing ? '<div class="chk">✓</div>' : '';
-    var click = photoEditing ? 'toggleDelSelect(' + img.id + ')' : 'selImg(' + img.id + ')';
-    return '<div class="imgc' + (isSel ? ' on' : '') + '" onclick="' + click + '" style="position:relative">'
+  function renderCard(img) {
+    var isSel = photoEditing ? delSelected.has(img.id) : (selImgId === img.id);
+    var click = photoEditing ? 'toggleDelSelect(' + img.id + ')' : 'step1Select(' + img.id + ')';
+    var delBtn = photoEditing ? '<button class="img-del" onclick="delSelected.clear();delSelected.add(' + img.id + ');deleteSelected();event.stopPropagation()">✕</button>' : '';
+    return '<div class="imgc' + (isSel ? ' sel' : '') + '" onclick="' + click + '">'
+      + delBtn
       + '<div class="img-th" style="background:' + img.bg + '">'
       + '<img class="img-cover" src="' + img.img + '" alt="" onclick="openLb(\'' + img.img + '\');event.stopPropagation()">'
       + '</div>'
       + '<div class="img-ft">'
       + '<span class="img-src">' + img.src + '</span>'
-      + chk
+      + '<div class="sel-chk">' + (photoEditing ? '✓' : (selImgId === img.id ? '✓' : '')) + '</div>'
       + '</div>'
       + '</div>';
-  }).join('');
-
-  var grid = document.getElementById('lib-grid');
-  if (photoEditing) grid.classList.add('photo-editing');
-  else grid.classList.remove('photo-editing');
-
-  // Update delete bar
-  var delBar = document.getElementById('del-bar');
-  if (delSelected.size > 0) {
-    delBar.classList.add('on');
-    document.getElementById('del-cnt').textContent = delSelected.size;
-  } else {
-    delBar.classList.remove('on');
   }
 
-  const fab = document.getElementById('fab');
-  if (selId !== null) { fab.classList.add('on'); document.getElementById('fab-cnt').textContent = 1; }
-  else fab.classList.remove('on');
+  // Group images by date
+  var groups = {};
+  IMGS.forEach(function(img) {
+    var d = img.date || '未知日期';
+    if (!groups[d]) groups[d] = [];
+    groups[d].push(img);
+  });
+
+  // Sort dates descending
+  var dates = Object.keys(groups).sort(function(a, b) {
+    if (a === '未知日期') return 1;
+    if (b === '未知日期') return -1;
+    return b.localeCompare(a);
+  });
+
+  var totalDays = dates.length;
+  var showDates = dates.slice(0, visibleDays);
+  var hasMore = visibleDays < totalDays;
+
+  var html = '<div class="sec-hd" style="margin-bottom:11px">'
+    + '<h3>样图图库</h3>'
+    + '<span class="sec-link" id="photo-manage" onclick="togglePhotoEdit()">' + (photoEditing ? '取消' : '管理') + '</span>'
+    + '</div>';
+
+  showDates.forEach(function(date, idx) {
+    var imgs = groups[date];
+    html += '<div class="date-group">'
+      + '<div class="date-hd">' + formatDate(date) + '</div>'
+      + '<div class="' + gridClass + '">';
+    // Add upload card to most recent date group
+    if (idx === 0 && !photoEditing) html += addHtml;
+    imgs.forEach(function(img) {
+      html += renderCard(img);
+    });
+    html += '</div></div>';
+  });
+
+  if (hasMore) {
+    var remaining = totalDays - visibleDays;
+    html += '<div class="load-more"><button class="load-more-btn" onclick="loadMoreDays()">加载更多</button></div>';
+  }
+
+  return html;
 }
 
-function selImg(id) { selId = (selId === id || id === null) ? null : id; renderLib(); }
-
-function toggleEdit() {
-  editing = !editing;
-  document.getElementById('tpl-manage').textContent = editing ? '取消' : '管理';
-  renderTpls();
-}
-function deleteTpl(id) {
-  if (!confirm('确定要删除这个工作流模板吗？')) return;
-  const idx = TPLS.findIndex(t => t.id === id);
-  if (idx !== -1) TPLS.splice(idx, 1);
-  renderTpls();
+function formatDate(dateStr) {
+  if (dateStr === '未知日期') return '未知日期';
+  var parts = dateStr.split('-');
+  return parts[0] + '年' + parseInt(parts[1]) + '月' + parseInt(parts[2]) + '日';
 }
 
-function goWorkflow() {
-  if (!selId) return;
-  window.location.href = 's3-workflow.html?model=' + curModel.id + '&img=' + selId;
-}
-function goWorkflowDirect(imgId) {
-  pendingImgId = imgId;
-  document.getElementById('wf-modal-opts').innerHTML = TPLS.map(t =>
-    `<div class="mo" onclick="pickWorkflow(${t.id})">${t.name}</div>`
-  ).join('');
-  document.getElementById('wf-modal').classList.add('show');
-}
-function closeWfModal() {
-  document.getElementById('wf-modal').classList.remove('show');
-  pendingImgId = null;
-}
-function pickWorkflow(tplId) {
-  if (!pendingImgId) return;
-  window.location.href = 's3-workflow.html?model=' + curModel.id + '&img=' + pendingImgId + '&tpl=' + tplId;
+function loadMoreDays() {
+  visibleDays += 10;
+  renderAll();
 }
 
-// ── Photo management ──
+function step1Select(id) {
+  selImgId = (selImgId === id) ? null : id;
+  renderAll();
+}
+
+// ── Photo Management ──
 function togglePhotoEdit() {
   photoEditing = !photoEditing;
   delSelected.clear();
   document.getElementById('photo-manage').textContent = photoEditing ? '取消' : '管理';
-  renderLib();
+  renderAll();
 }
 
 function toggleDelSelect(id) {
   if (delSelected.has(id)) delSelected.delete(id);
   else delSelected.add(id);
-  renderLib();
+  renderAll();
 }
 
 function clearDelSelection() {
   delSelected.clear();
-  renderLib();
+  renderAll();
 }
 
 function deleteSelected() {
   if (!delSelected.size) return;
-  if (!confirm('确定删除所选 ' + delSelected.size + ' 张样图吗？')) return;
+  document.getElementById('del-confirm-sub').innerHTML = '确定删除所选 <b>' + delSelected.size + '</b> 张样图吗？';
+  document.getElementById('del-confirm-overlay').classList.add('show');
+}
+
+function closeDelConfirm() {
+  document.getElementById('del-confirm-overlay').classList.remove('show');
+}
+
+function confirmDelete() {
   IMGS = IMGS.filter(function(img){ return !delSelected.has(img.id); });
+  if (selImgId && delSelected.has(selImgId)) selImgId = null;
   delSelected.clear();
-  renderLib();
+  document.getElementById('del-confirm-overlay').classList.remove('show');
+  photoEditing = false;
+  renderAll();
 }
 
-// ── Upload modal ──
-let pendingUploads = [];
-
-function openUploadModal() {
-  pendingUploads = [];
-  renderUploadPreview();
-  document.getElementById('upload-overlay').classList.add('show');
-  document.getElementById('upload-file-input').value = '';
-}
-
-function closeUploadModal(e) {
-  if (e && e.target !== document.getElementById('upload-overlay')) return;
-  document.getElementById('upload-overlay').classList.remove('show');
-  pendingUploads = [];
-}
-
-function handleDragOver(e) {
-  e.preventDefault();
-  e.stopPropagation();
-  document.getElementById('upload-dropzone').classList.add('drag-over');
-}
-
-function handleDragLeave(e) {
-  e.preventDefault();
-  e.stopPropagation();
-  document.getElementById('upload-dropzone').classList.remove('drag-over');
-}
-
-function handleDrop(e) {
-  e.preventDefault();
-  e.stopPropagation();
-  document.getElementById('upload-dropzone').classList.remove('drag-over');
-  var files = e.dataTransfer.files;
-  if (files.length) addPendingFiles(files);
-}
-
-function handleUploadFileSelect(input) {
-  if (input.files.length) addPendingFiles(input.files);
-  input.value = '';
-}
-
-function addPendingFiles(files) {
-  Array.from(files).forEach(function(file) {
-    if (!file.type.match(/^image\//)) return;
-    var reader = new FileReader();
-    reader.onload = function(ev) {
-      pendingUploads.push(ev.target.result);
-      renderUploadPreview();
-    };
-    reader.readAsDataURL(file);
-  });
-}
-
-function renderUploadPreview() {
-  var container = document.getElementById('upload-preview');
-  if (!pendingUploads.length) { container.innerHTML = ''; return; }
-  container.innerHTML = pendingUploads.map(function(src, i) {
-    return '<div class="upload-preview-item">'
-      + '<img src="' + src + '" alt="">'
-      + '<button class="rm" onclick="removePending(' + i + ');event.stopPropagation()">✕</button>'
-      + '</div>';
-  }).join('');
-}
-
-function removePending(i) {
-  pendingUploads.splice(i, 1);
-  renderUploadPreview();
-}
-
-function confirmUpload() {
-  if (!pendingUploads.length) return;
-  pendingUploads.forEach(function(src) {
-    var id = nextImgId++;
-    IMGS.push({
-      id: id,
-      img: src,
-      e: '🖼️',
-      bg: 'linear-gradient(160deg,#1e1b4b,#4c1d95)',
-      lk: '0',
-      src: '@new_sample'
+// Step 2: Look photo grid (same layout as step 1)
+function renderStep2() {
+  var sections = [];
+  MODELS.forEach(function(m) {
+    (m.makeupLooks || []).forEach(function(l) {
+      var photos = l.photos || [];
+      if (!photos.length) return;
+      var cards = photos.map(function(photo, idx) {
+        var isSel = selModelId === m.id && selLookId === l.id && selLookImg === idx;
+        return '<div class="imgc' + (isSel ? ' sel' : '') + '" onclick="step2SelectLook(' + m.id + ',' + l.id + ',' + idx + ')">'
+          + '<div class="img-th" style="aspect-ratio:1/1;background:#f5f5f5">'
+          + '<img class="img-cover" src="' + photo.src + '" alt="" style="object-fit:contain" onclick="openLb(\'' + photo.src + '\');event.stopPropagation()">'
+          + '</div>'
+          + '<div class="img-ft">'
+          + '<span class="img-src">' + photo.name + '</span>'
+          + '<div class="sel-chk">' + (isSel ? '✓' : '') + '</div>'
+          + '</div>'
+          + '</div>';
+      }).join('');
+      sections.push('<div class="date-group">'
+        + '<div class="date-hd">' + l.name + '</div>'
+        + '<div class="lib-grid">' + cards + '</div>'
+        + '</div>');
     });
   });
-  pendingUploads = [];
-  document.getElementById('upload-overlay').classList.remove('show');
-  renderLib();
+
+  if (!sections.length) {
+    return '<div class="look-empty"><div class="look-empty-icon">💄</div><div class="look-empty-text">暂无可用妆造</div></div>';
+  }
+
+  return sections.join('');
 }
 
-// Paste support in upload modal
-document.addEventListener('paste', function(e) {
-  var overlay = document.getElementById('upload-overlay');
-  if (!overlay.classList.contains('show')) return;
-  var items = e.clipboardData && e.clipboardData.items;
-  if (!items) return;
-  var hasImage = false;
-  for (var i = 0; i < items.length; i++) {
-    if (items[i].type.match(/^image\//)) {
-      hasImage = true;
-      var blob = items[i].getAsFile();
-      var reader = new FileReader();
-      reader.onload = function(ev) {
-        pendingUploads.push(ev.target.result);
-        renderUploadPreview();
-      };
-      reader.readAsDataURL(blob);
+function step2SelectLook(modelId, lookId, imgIdx) {
+  if (selModelId === modelId && selLookId === lookId && selLookImg === imgIdx) {
+    // Deselect
+    selModelId = null;
+    selLookId = null;
+    selLookImg = null;
+    selWfId = null;
+  } else {
+    if (selLookId !== lookId) selWfId = null;
+    selModelId = modelId;
+    selLookId = lookId;
+    selLookImg = imgIdx;
+  }
+  renderAll();
+}
+
+// Step 3: Workflow selection
+function renderStep3() {
+  var look = getSelectedLook();
+  if (!look) return '<div class="wf-empty"><div class="wf-empty-icon">⚠️</div><div class="wf-empty-text">请先在第二步选择模特妆造</div></div>';
+
+  var wfs = look.workflows || [];
+  if (!wfs.length) {
+    return '<div class="wf-empty"><div class="wf-empty-icon">📋</div><div class="wf-empty-text">「' + look.name + '」暂无工作流<br><span style="font-size:11px;color:var(--text3)">请前往模特管理页面新建工作流</span></div></div>';
+  }
+
+  return '<div class="wf-grid">' + wfs.map(function(w) {
+    var isSel = selWfId === w.id;
+    return '<div class="wf-card' + (isSel ? ' sel' : '') + '" onclick="step3Select(' + w.id + ')">'
+      + '<div class="wf-card-name">' + w.name + '</div>'
+      + '<div class="sel-chk" style="position:absolute;bottom:8px;right:8px;">' + (isSel ? '✓' : '') + '</div>'
+      + '</div>';
+  }).join('') + '</div>';
+}
+
+function step3Select(id) {
+  selWfId = (selWfId === id) ? null : id;
+  renderAll();
+}
+
+// ── Step 4: Results ──
+var genResult = null;   // {img, title}
+var genLoading = false;
+
+function genResults() {
+  var wf = getSelectedWorkflow();
+  var wfName = wf ? wf.name : '生成';
+  var now = new Date();
+  var ts = String(now.getMonth()+1).padStart(2,'0') + String(now.getDate()).padStart(2,'0')
+    + String(now.getHours()).padStart(2,'0') + String(now.getMinutes()).padStart(2,'0');
+  var img = IMGS.find(function(x){return x.id === selImgId});
+  genResult = {img: img ? img.img : 'img/样图1.jpg', title: ts + wfName};
+  genLoading = true;
+  // Simulate loading
+  setTimeout(function() {
+    genLoading = false;
+    renderAll();
+  }, 2000);
+}
+
+function getSelectedWorkflow() {
+  var look = getSelectedLook();
+  if (!look) return null;
+  var wfs = look.workflows || [];
+  return wfs.find(function(w){return w.id === selWfId;}) || null;
+}
+
+function renderStep4() {
+  if (genLoading) {
+    return '<div style="text-align:center">'
+      + '<div class="result-loading">'
+      + '<div class="result-spinner"></div>'
+      + '<div class="result-loading-text">正在生成中...</div>'
+      + '<div class="result-loading-sub">AI 正在为您生成内容，请稍候</div>'
+      + '</div></div>';
+  }
+  if (!genResult) {
+    return '<div style="text-align:center;color:var(--text3)"><div style="font-size:48px;margin-bottom:12px">📭</div><p style="font-size:13px">暂无生成结果</p></div>';
+  }
+  return '<div style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px">'
+    + '<div class="result-img-wrap" onclick="openLb(\'' + genResult.img + '\')">'
+    + '<img src="' + genResult.img + '" alt="">'
+    + '</div>'
+    + '<div class="result-info">' + genResult.title + '</div>'
+    + '</div>';
+}
+
+
+function saveToContent() {
+  if (!genResult) return;
+  var container = document.getElementById('toast-container');
+  var toast = document.createElement('div');
+  toast.className = 'toast';
+  var link = document.createElement('span');
+  link.className = 'toast-link';
+  link.textContent = '查看 →';
+  link.onclick = function(){ window.open('s9-content-manage.html?model=' + (selModelId || 1), '_blank'); };
+  toast.appendChild(document.createTextNode('✓ 已保存至内容列表 '));
+  toast.appendChild(link);
+  container.appendChild(toast);
+  setTimeout(function(){ toast.remove(); }, 4000);
+}
+
+function regenResult() {
+  genLoading = true;
+  genResult = null;
+  renderAll();
+  setTimeout(function() {
+    var wf = getSelectedWorkflow();
+    var wfName = wf ? wf.name : '生成';
+    var now = new Date();
+    var ts = String(now.getMonth()+1).padStart(2,'0') + String(now.getDate()).padStart(2,'0')
+      + String(now.getHours()).padStart(2,'0') + String(now.getMinutes()).padStart(2,'0');
+    var img = IMGS.find(function(x){return x.id === selImgId});
+    genResult = {img: img ? img.img : 'img/样图1.jpg', title: ts + wfName};
+    genLoading = false;
+    renderAll();
+  }, 2000);
+}
+
+// ── Bottom Bar ──
+function renderFab() {
+  var backBtn = document.getElementById('btn-back');
+  var nextBtn = document.getElementById('btn-next');
+
+  // Delete bar
+  var delBar = document.getElementById('del-bar');
+  if (step === 1 && photoEditing) {
+    if (delSelected.size > 0) {
+      delBar.classList.add('on');
+      document.getElementById('del-cnt').textContent = delSelected.size;
+    } else {
+      delBar.classList.remove('on');
     }
+  } else {
+    delBar.classList.remove('on');
   }
-  if (hasImage) e.preventDefault();
-});
 
-// Close upload modal with Escape
-document.addEventListener('keydown', function(e) {
-  if (e.key === 'Escape') {
-    var overlay = document.getElementById('upload-overlay');
-    if (overlay.classList.contains('show')) closeUploadModal();
+  // Back button
+  backBtn.style.display = step > 1 ? '' : 'none';
+
+  // Next button
+  if (step === 3) {
+    nextBtn.textContent = '一键生成';
+    nextBtn.disabled = selWfId === null;
+    nextBtn.parentElement.style.justifyContent = 'center';
+  } else if (step === 4) {
+    // Three buttons for step 4
+    nextBtn.style.display = 'none';
+    backBtn.style.display = '';
+    backBtn.textContent = '上一步';
+    backBtn.className = 'btn bs sm';
+    backBtn.disabled = genLoading;
+    var fab = document.getElementById('fab');
+    if (!document.getElementById('btn-regenerate')) {
+      var regen = document.createElement('button');
+      regen.id = 'btn-regenerate';
+      regen.className = 'btn bp sm';
+      regen.textContent = '重新生成';
+      regen.onclick = regenResult;
+      fab.insertBefore(regen, nextBtn);
+    }
+    if (!document.getElementById('btn-save-content')) {
+      var saveBtn = document.createElement('button');
+      saveBtn.id = 'btn-save-content';
+      saveBtn.className = 'btn sm';
+      saveBtn.style.background = '#16a34a';
+      saveBtn.style.color = '#fff';
+      saveBtn.textContent = '保存至内容列表';
+      saveBtn.onclick = saveToContent;
+      fab.insertBefore(saveBtn, nextBtn);
+    }
+    document.getElementById('btn-regenerate').style.display = genLoading ? 'none' : '';
+    document.getElementById('btn-save-content').style.display = (genLoading || !genResult) ? 'none' : '';
+    
+  } else {
+    nextBtn.style.display = '';
+    nextBtn.textContent = '下一步 →';
+    nextBtn.disabled = !canAdvance();
+    backBtn.textContent = '上一步';
+    backBtn.className = 'btn bs sm';
+    // Hide step 4 extra buttons
+    var regen = document.getElementById('btn-regenerate');
+    if (regen) regen.style.display = 'none';
   }
-});
+}
 
+// ── Helpers ──
+function getSelectedLook() {
+  if (!selModelId || !selLookId) return null;
+  var m = MODELS.find(function(x){return x.id === selModelId});
+  if (!m) return null;
+  return (m.makeupLooks || []).find(function(x){return x.id === selLookId}) || null;
+}
+
+// ── Lightbox ──
 function openLb(src) {
   document.getElementById('lb-img').src = src;
   document.getElementById('lb-img').dataset.src = src;
@@ -540,7 +844,111 @@ function downloadLbImg() {
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
   });
 }
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+
+// ── Upload Modal ──
+let pendingUploads = [];
+
+function openUploadModal() {
+  pendingUploads = [];
+  renderUploadPreview();
+  document.getElementById('upload-overlay').classList.add('show');
+  document.getElementById('upload-file-input').value = '';
+}
+
+function closeUploadModal(e) {
+  if (e && e.target !== document.getElementById('upload-overlay')) return;
+  document.getElementById('upload-overlay').classList.remove('show');
+  pendingUploads = [];
+}
+
+function handleDragOver(e) {
+  e.preventDefault(); e.stopPropagation();
+  document.getElementById('upload-dropzone').classList.add('drag-over');
+}
+function handleDragLeave(e) {
+  e.preventDefault(); e.stopPropagation();
+  document.getElementById('upload-dropzone').classList.remove('drag-over');
+}
+function handleDrop(e) {
+  e.preventDefault(); e.stopPropagation();
+  document.getElementById('upload-dropzone').classList.remove('drag-over');
+  var files = e.dataTransfer.files;
+  if (files.length) addPendingFiles(files);
+}
+function handleUploadFileSelect(input) {
+  if (input.files.length) addPendingFiles(input.files);
+  input.value = '';
+}
+function addPendingFiles(files) {
+  Array.from(files).forEach(function(file) {
+    if (!file.type.match(/^image\//)) return;
+    var reader = new FileReader();
+    reader.onload = function(ev) {
+      pendingUploads.push(ev.target.result);
+      renderUploadPreview();
+    };
+    reader.readAsDataURL(file);
+  });
+}
+function renderUploadPreview() {
+  var container = document.getElementById('upload-preview');
+  if (!pendingUploads.length) { container.innerHTML = ''; return; }
+  container.innerHTML = pendingUploads.map(function(src, i) {
+    return '<div class="upload-preview-item">'
+      + '<img src="' + src + '" alt="">'
+      + '<button class="rm" onclick="removePending(' + i + ');event.stopPropagation()">✕</button>'
+      + '</div>';
+  }).join('');
+}
+function removePending(i) {
+  pendingUploads.splice(i, 1);
+  renderUploadPreview();
+}
+function confirmUpload() {
+  if (!pendingUploads.length) return;
+  pendingUploads.forEach(function(src) {
+    var id = nextImgId++;
+    IMGS.unshift({
+      id: id, date: new Date().toISOString().split('T')[0], img: src,
+      bg: 'linear-gradient(160deg,#1e1b4b,#4c1d95)',
+      src: '@new_sample'
+    });
+  });
+  pendingUploads = [];
+  document.getElementById('upload-overlay').classList.remove('show');
+  renderAll();
+}
+
+// ── Paste support ──
+document.addEventListener('paste', function(e) {
+  var overlay = document.getElementById('upload-overlay');
+  if (!overlay.classList.contains('show')) return;
+  var items = e.clipboardData && e.clipboardData.items;
+  if (!items) return;
+  var hasImage = false;
+  for (var i = 0; i < items.length; i++) {
+    if (items[i].type.match(/^image\//)) {
+      hasImage = true;
+      var blob = items[i].getAsFile();
+      var reader = new FileReader();
+      reader.onload = function(ev) {
+        pendingUploads.push(ev.target.result);
+        renderUploadPreview();
+      };
+      reader.readAsDataURL(blob);
+    }
+  }
+  if (hasImage) e.preventDefault();
+});
+
+// ── Keyboard shortcuts ──
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    var overlay = document.getElementById('upload-overlay');
+    if (overlay.classList.contains('show')) { closeUploadModal(); return; }
+    closeLb();
+  }
+});
 </script>
 </body>
 </html>

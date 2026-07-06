@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>V-Idol Studio - 内容管理</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f2f2f7;--bg1:#fff;--bg3:#f0f0f6;
+  --border:#e4e4ee;--border2:#d0d0e6;
+  --text:#1a1a2e;--text2:#52527a;--text3:#9898b8;
+  --purple:#7c3aed;--purpleL:#6d28d9;--purpleDim:rgba(124,58,237,.08);
+  --blue:#2563eb;--blueDim:rgba(37,99,235,.1);
+  --green:#16a34a;--greenDim:rgba(22,163,74,.1);
+  --amber:#d97706;--amberDim:rgba(217,119,6,.1);
+  --r:10px;--rs:6px;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB',sans-serif;
+  background:var(--bg);color:var(--text);font-size:13px;height:100vh;overflow:hidden}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-thumb{background:#d0d0e4;border-radius:2px}
+
+.page{height:100vh;display:flex;flex-direction:column;overflow:hidden}
+
+/* Header */
+.hdr{height:48px;background:var(--bg1);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;padding:0 20px;gap:7px;flex-shrink:0}
+.hdr-logo{font-weight:800;font-size:14px;color:var(--purple);cursor:pointer;user-select:none}
+.hdr-sep{color:var(--border2)}
+.hdr-bc{font-size:12px;color:var(--text2);display:flex;align-items:center;gap:4px}
+.hdr-bc .muted{color:var(--text3)}
+.bc-lnk{cursor:pointer}.bc-lnk:hover{text-decoration:underline;color:var(--purple)}
+.hdr-r{margin-left:auto;display:flex;gap:7px;align-items:center}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  padding:7px 15px;border-radius:var(--rs);font-size:12px;font-weight:600;
+  cursor:pointer;border:none;font-family:inherit;transition:.15s;white-space:nowrap}
+.bp{background:var(--purple);color:#fff}.bp:hover{background:var(--purpleL)}
+.bs{background:var(--bg3);color:var(--text);border:1px solid var(--border2)}.bs:hover{border-color:var(--purple)}
+.bgh{background:transparent;color:var(--text2);border:1px solid var(--border)}.bgh:hover{background:var(--bg3)}
+.sm{padding:5px 12px;font-size:11px}
+.bdanger{background:#ef4444;color:#fff}.bdanger:hover{background:#dc2626}
+
+/* Content */
+.ws-body{flex:1;overflow-y:auto;padding:18px 22px}
+.sec-hd{display:flex;align-items:center;margin-bottom:11px}
+.sec-hd h3{font-size:13px;font-weight:700}
+.sec-link{margin-left:auto;font-size:13px;color:var(--purple);cursor:pointer;font-weight:600}
+.sec-link:hover{text-decoration:underline}
+
+/* Date groups */
+.date-group{margin-bottom:16px}
+.date-hd{font-size:12px;font-weight:700;color:var(--text2);margin-bottom:8px;padding-left:2px}
+.lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:9px}
+.load-more{text-align:center;padding:16px 0 8px}
+.load-more-btn{padding:8px 24px;border-radius:20px;border:1.5px solid var(--border2);
+  background:var(--bg1);color:var(--text2);font-size:12px;font-weight:600;cursor:pointer;
+  font-family:inherit;transition:.15s}
+.load-more-btn:hover{border-color:var(--purple);color:var(--purple);background:var(--purpleDim)}
+
+/* Image card */
+.imgc{border-radius:var(--r);overflow:hidden;cursor:default;border:2px solid transparent;transition:.15s;position:relative;background:var(--bg1)}
+.imgc:hover{border-color:var(--border2)}
+.img-th{aspect-ratio:3/4;width:100%;display:flex;align-items:center;justify-content:center;font-size:28px;position:relative}
+img.img-cover{width:100%;height:100%;object-fit:cover;display:block;position:absolute;top:0;left:0;cursor:zoom-in}
+.img-ft{background:var(--bg1);padding:5px 8px;display:flex;align-items:center}
+.img-src{font-size:10px;color:var(--text3);line-height:1.6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+.img-del{position:absolute;top:4px;right:4px;width:18px;height:18px;border-radius:50%;
+  background:#ef4444;color:#fff;display:none;align-items:center;justify-content:center;
+  font-size:10px;line-height:1;cursor:pointer;border:none;transition:.15s;z-index:2}
+.img-del:hover{background:#dc2626}
+.editing .img-del{display:flex}
+
+/* Lightbox */
+.lb{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.85);
+  display:none;align-items:center;justify-content:center;cursor:zoom-out}
+.lb.show{display:flex}
+.lb img{max-width:90vw;max-height:85vh;object-fit:contain}
+.lb-close{position:absolute;top:16px;right:20px;color:#fff;font-size:28px;cursor:pointer;
+  width:36px;height:36px;display:flex;align-items:center;justify-content:center;
+  border-radius:50%;background:rgba(255,255,255,.15);transition:.15s;line-height:1}
+.lb-close:hover{background:rgba(255,255,255,.3)}
+.lb-actions{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
+.lb-act{background:rgba(255,255,255,.15);color:#fff;border:none;padding:8px 16px;border-radius:6px;font-size:12px;cursor:pointer;font-family:inherit;transition:.15s;display:flex;align-items:center;gap:5px}
+.lb-act:hover{background:rgba(255,255,255,.3)}
+
+/* Confirm modal */
+.modal-overlay{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.4);
+  display:none;align-items:center;justify-content:center}
+.modal-overlay.show{display:flex}
+.modal{background:var(--bg1);border-radius:var(--r);padding:20px 24px;
+  box-shadow:0 4px 24px rgba(0,0,0,.12);min-width:280px;max-width:380px}
+.modal h4{font-size:14px;font-weight:700;margin-bottom:6px}
+.modal .sub{font-size:11px;color:var(--text3);margin-bottom:16px}
+.modal-acts{display:flex;gap:8px;justify-content:flex-end}
+
+/* Choice popup */
+.choice-popup{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.4);
+  display:none;align-items:center;justify-content:center}
+.choice-popup.show{display:flex}
+.choice-box{background:var(--bg1);border-radius:12px;padding:24px;box-shadow:0 8px 32px rgba(0,0,0,.16);min-width:260px;text-align:center}
+.choice-box h4{font-size:14px;font-weight:700;margin-bottom:18px}
+.choice-options{display:flex;gap:10px}
+.choice-opt{flex:1;padding:16px 12px;border-radius:var(--r);border:2px solid var(--border);
+  cursor:pointer;transition:.15s;display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--bg1)}
+.choice-opt:hover{border-color:var(--purple);background:var(--purpleDim)}
+.choice-opt .co-icon{font-size:28px}
+.choice-opt .co-label{font-size:13px;font-weight:600;color:var(--text)}
+.choice-opt .co-hint{font-size:10px;color:var(--text3)}
+
+/* Upload modal */
+.upload-overlay{position:fixed;inset:0;z-index:1001;background:rgba(0,0,0,.4);
+  display:none;align-items:center;justify-content:center}
+.upload-overlay.show{display:flex}
+.upload-modal{background:var(--bg1);border-radius:12px;padding:28px 32px;
+  box-shadow:0 8px 32px rgba(0,0,0,.16);width:420px;text-align:center}
+.upload-modal h4{font-size:15px;font-weight:700;margin-bottom:6px}
+.upload-modal .sub{font-size:11px;color:var(--text3);margin-bottom:18px}
+.upload-dropzone{border:2px dashed var(--border2);border-radius:10px;
+  padding:36px 20px;cursor:pointer;transition:.2s;
+  display:flex;flex-direction:column;align-items:center;gap:10px}
+.upload-dropzone:hover,.upload-dropzone.drag-over{border-color:var(--purple);background:var(--purpleDim)}
+.upload-dropzone .dz-icon{font-size:36px}
+.upload-dropzone .dz-text{font-size:13px;font-weight:600;color:var(--text)}
+.upload-dropzone .dz-hint{font-size:11px;color:var(--text3)}
+.upload-modal .upload-actions{display:flex;gap:8px;margin-top:16px;justify-content:center}
+.upload-preview{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;max-height:140px;overflow-y:auto}
+.upload-preview-item{width:64px;height:64px;border-radius:6px;overflow:hidden;border:1px solid var(--border);position:relative;flex-shrink:0}
+.upload-preview-item img{width:100%;height:100%;object-fit:cover;display:block}
+.upload-preview-item .rm{position:absolute;top:2px;right:2px;width:16px;height:16px;border-radius:50%;
+  background:rgba(0,0,0,.55);color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;border:none;line-height:1}
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="hdr">
+    <div class="hdr-logo" onclick="window.location.href='s1-landing.html'">V-Idol Studio</div>
+    <div class="hdr-sep">›</div>
+    <div class="hdr-bc">
+      <span class="muted">内容管理</span>
+    </div>
+    <div class="hdr-r">
+      <button class="btn bp sm" onclick="window.location.href='s2-workspace.html'">生成图文内容</button>
+    </div>
+  </div>
+  <div class="ws-body" id="ws-body">
+    <div id="content-area"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="lb" id="lb" onclick="closeLb()">
+  <span class="lb-close" onclick="closeLb()">✕</span>
+  <img id="lb-img" src="" alt="">
+  <div class="lb-actions">
+    <button class="lb-act" onclick="event.stopPropagation();downloadLb()">⬇ 下载</button>
+  </div>
+</div>
+
+<!-- Delete Confirm Modal -->
+<div class="modal-overlay" id="del-overlay" onclick="closeDelConfirm()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <h4>删除内容</h4>
+    <div class="sub" id="del-sub">确定删除该内容吗？此操作不可撤销。</div>
+    <div class="modal-acts">
+      <button class="btn bs sm" onclick="closeDelConfirm()">取消</button>
+      <button class="btn bdanger sm" onclick="confirmDelete()">确认删除</button>
+    </div>
+  </div>
+</div>
+
+<!-- Choice Popup -->
+<div class="choice-popup" id="choice-popup" onclick="closeChoice()">
+  <div class="choice-box" onclick="event.stopPropagation()">
+    <h4>新增内容</h4>
+    <div class="choice-options">
+      <div class="choice-opt" onclick="closeChoice();window.location.href='s2-workspace.html'">
+        <span class="co-icon">🎨</span>
+        <span class="co-label">生成内容</span>
+        <span class="co-hint">AI生图工作流</span>
+      </div>
+      <div class="choice-opt" onclick="closeChoice();openUpload()">
+        <span class="co-icon">📁</span>
+        <span class="co-label">本地上传</span>
+        <span class="co-hint">上传已有图片</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Upload Modal -->
+<div class="upload-overlay" id="upload-overlay" onclick="closeUpload(event)">
+  <div class="upload-modal" onclick="event.stopPropagation()">
+    <h4>上传图片</h4>
+    <div class="sub">支持 JPG / PNG / WebP，可拖拽、粘贴或点击选择</div>
+    <div class="upload-dropzone" id="upload-dropzone"
+      ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)"
+      onclick="document.getElementById('upload-file-input').click()">
+      <span class="dz-icon">📤</span>
+      <span class="dz-text">拖拽图片到此处</span>
+      <span class="dz-hint">或点击选择文件</span>
+    </div>
+    <input type="file" id="upload-file-input" accept="image/*" multiple style="display:none" onchange="handleUploadFileSelect(this)">
+    <div class="upload-preview" id="upload-preview"></div>
+    <div class="upload-actions">
+      <button class="btn bs sm" onclick="closeUpload()">取消</button>
+      <button class="btn bp sm" id="upload-confirm-btn" onclick="confirmUpload()" disabled>确认上传</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var RESULTS = [
+  {id:1, date:'2026-07-06', img:'img/样图1.jpg', title:'07061204都市街拍'},
+  {id:2, date:'2026-07-06', img:'img/样图2.jpg', title:'07061315都市街拍'},
+  {id:3, date:'2026-07-06', img:'img/样图3.jpg', title:'07061422都市街拍'},
+  {id:4, date:'2026-07-06', img:'img/06_Step1_Geometry.png', title:'07060930中式古典'},
+  {id:5, date:'2026-07-06', img:'img/07_Step2_Outfit.png', title:'07061608中式古典'},
+  {id:6, date:'2026-07-05', img:'img/Gemini_Generated_Image_9lp8mu9lp8mu9lp8.png', title:'07050815都市街拍'},
+  {id:7, date:'2026-07-04', img:'img/陈曦-形象照6.jpg', title:'07040910都市街拍'},
+  {id:10, date:'2026-07-04', img:'img/样图1.jpg', title:'07041125都市街拍'},
+  {id:11, date:'2026-07-03', img:'img/样图2.jpg', title:'07031340中式古典'},
+  {id:12, date:'2026-07-03', img:'img/样图3.jpg', title:'07031655都市街拍'},
+  {id:13, date:'2026-07-02', img:'img/Gemini_Generated_Image_9lp8mu9lp8mu9lp8.png', title:'07021005都市街拍'},
+  {id:14, date:'2026-07-02', img:'img/Gemini_Generated_Image_n3z21hn3z21hn3z2.png', title:'07021520中式古典'},
+];
+
+var editing = false;
+var pendingDelId = null;
+var visibleDays = 3;
+
+function formatDate(dateStr) {
+  var parts = dateStr.split('-');
+  return parts[0] + '年' + parseInt(parts[1]) + '月' + parseInt(parts[2]) + '日';
+}
+
+function render() {
+  var area = document.getElementById('content-area');
+
+  if (!RESULTS.length) {
+    area.innerHTML = '<div style="text-align:center;padding:60px 20px;color:var(--text3)"><div style="font-size:48px;margin-bottom:12px">📭</div><p style="font-size:13px">暂无生成内容</p></div>';
+    return;
+  }
+
+  var groups = {};
+  RESULTS.forEach(function(r) {
+    var d = r.date;
+    if (!groups[d]) groups[d] = [];
+    groups[d].push(r);
+  });
+
+  var dates = Object.keys(groups).sort(function(a,b){return b.localeCompare(a);});
+  var totalDays = dates.length;
+  var showDates = dates.slice(0, visibleDays);
+  var hasMore = visibleDays < totalDays;
+
+  var gridClass = 'lib-grid' + (editing ? ' editing' : '');
+
+  var html = '<div class="sec-hd" style="margin-bottom:11px">'
+    + '<h3>已生成内容</h3>'
+    + '<span class="sec-link" id="manage-link" onclick="toggleEdit()">' + (editing ? '取消' : '管理') + '</span>'
+    + '</div>';
+
+  showDates.forEach(function(date, idx) {
+    var items = groups[date];
+    html += '<div class="date-group">'
+      + '<div class="date-hd">' + formatDate(date) + '</div>'
+      + '<div class="' + gridClass + '">';
+
+    // Add "+" card to first date group
+    if (idx === 0 && !editing) {
+      html += '<div class="imgc" style="border:2px dashed var(--border2);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;cursor:pointer;background:#fff;color:var(--text3)"'
+        + ' onmouseenter="this.style.color=\'var(--purple)\';this.style.background=\'var(--purpleDim)\'"'
+        + ' onmouseleave="this.style.color=\'var(--text3)\';this.style.background=\'#fff\'"'
+        + ' onclick="openChoice()">'
+        + '<span style="font-size:22px">+</span>'
+        + '<span style="font-size:11px">新增内容</span>'
+        + '</div>';
+    }
+
+    items.forEach(function(r) {
+      var delBtn = editing ? '<button class="img-del" onclick="askDelete(' + r.id + ');event.stopPropagation()">✕</button>' : '';
+
+      html += '<div class="imgc">'
+        + delBtn
+        + '<div class="img-th" style="background:#f5f5f5">'
+        + '<img class="img-cover" src="' + r.img + '" alt="" onclick="openLb(\'' + r.img + '\');event.stopPropagation()">'
+        + '</div>'
+        + '<div class="img-ft">'
+        + '<span class="img-src">' + r.title + '</span>'
+        + '</div>'
+        + '</div>';
+    });
+
+    html += '</div></div>';
+  });
+
+  if (hasMore) {
+    html += '<div class="load-more"><button class="load-more-btn" onclick="loadMore()">加载更多</button></div>';
+  }
+
+  area.innerHTML = html;
+}
+
+function toggleEdit() {
+  editing = !editing;
+  render();
+}
+
+function loadMore() {
+  visibleDays += 10;
+  render();
+}
+
+// Lightbox
+function openLb(src) {
+  document.getElementById('lb-img').src = src;
+  document.getElementById('lb').classList.add('show');
+}
+
+function closeLb() {
+  document.getElementById('lb').classList.remove('show');
+}
+
+function downloadLb() {
+  var src = document.getElementById('lb-img').src;
+  var a = document.createElement('a');
+  a.href = src;
+  a.download = src.split('/').pop();
+  a.click();
+}
+
+// Delete
+function askDelete(id) {
+  pendingDelId = id;
+  var r = RESULTS.find(function(x){return x.id === id;});
+  document.getElementById('del-sub').innerHTML = '确定删除「<b>' + (r ? r.title : '') + '</b>」吗？此操作不可撤销。';
+  document.getElementById('del-overlay').classList.add('show');
+}
+
+function closeDelConfirm() {
+  document.getElementById('del-overlay').classList.remove('show');
+  pendingDelId = null;
+}
+
+function confirmDelete() {
+  if (!pendingDelId) return;
+  RESULTS = RESULTS.filter(function(r){return r.id !== pendingDelId;});
+  document.getElementById('del-overlay').classList.remove('show');
+  pendingDelId = null;
+  if (!RESULTS.length) editing = false;
+  render();
+}
+
+// Choice popup
+function openChoice() {
+  document.getElementById('choice-popup').classList.add('show');
+}
+
+function closeChoice() {
+  document.getElementById('choice-popup').classList.remove('show');
+}
+
+// Upload
+var pendingUploads = [];
+var nextContentId = 100;
+
+function openUpload() {
+  pendingUploads = [];
+  renderUploadPreview();
+  document.getElementById('upload-overlay').classList.add('show');
+  document.getElementById('upload-file-input').value = '';
+}
+
+function closeUpload(e) {
+  if (e && e.target !== document.getElementById('upload-overlay')) return;
+  document.getElementById('upload-overlay').classList.remove('show');
+  pendingUploads = [];
+}
+
+function handleDragOver(e) {
+  e.preventDefault(); e.stopPropagation();
+  document.getElementById('upload-dropzone').classList.add('drag-over');
+}
+
+function handleDragLeave(e) {
+  e.preventDefault(); e.stopPropagation();
+  document.getElementById('upload-dropzone').classList.remove('drag-over');
+}
+
+function handleDrop(e) {
+  e.preventDefault(); e.stopPropagation();
+  document.getElementById('upload-dropzone').classList.remove('drag-over');
+  var files = e.dataTransfer.files;
+  if (files.length) addPendingFiles(files);
+}
+
+function handleUploadFileSelect(input) {
+  if (input.files.length) addPendingFiles(input.files);
+  input.value = '';
+}
+
+function addPendingFiles(files) {
+  Array.from(files).forEach(function(file) {
+    if (!file.type.match(/^image\//)) return;
+    var reader = new FileReader();
+    reader.onload = function(ev) {
+      pendingUploads.push(ev.target.result);
+      renderUploadPreview();
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function renderUploadPreview() {
+  var container = document.getElementById('upload-preview');
+  var btn = document.getElementById('upload-confirm-btn');
+  if (!pendingUploads.length) { container.innerHTML = ''; btn.disabled = true; return; }
+  btn.disabled = false;
+  container.innerHTML = pendingUploads.map(function(src, i) {
+    return '<div class="upload-preview-item">'
+      + '<img src="' + src + '" alt="">'
+      + '<button class="rm" onclick="removePending(' + i + ');event.stopPropagation()">✕</button>'
+      + '</div>';
+  }).join('');
+}
+
+function removePending(i) {
+  pendingUploads.splice(i, 1);
+  renderUploadPreview();
+}
+
+function confirmUpload() {
+  if (!pendingUploads.length) return;
+  var today = new Date().toISOString().split('T')[0];
+  pendingUploads.forEach(function(src) {
+    var now = new Date();
+    var hh = String(now.getHours()).padStart(2,'0');
+    var mm = String(now.getMinutes()).padStart(2,'0');
+    var ts = today.replace(/-/g,'').substring(4) + hh + mm;
+    RESULTS.unshift({
+      id: nextContentId++,
+      date: today,
+      img: src,
+      title: ts + '本地上传'
+    });
+  });
+  pendingUploads = [];
+  document.getElementById('upload-overlay').classList.remove('show');
+  render();
+}
+
+// Paste support
+document.addEventListener('paste', function(e) {
+  var overlay = document.getElementById('upload-overlay');
+  if (!overlay.classList.contains('show')) return;
+  var items = e.clipboardData && e.clipboardData.items;
+  if (!items) return;
+  for (var i = 0; i < items.length; i++) {
+    if (items[i].type.match(/^image\//)) {
+      var file = items[i].getAsFile();
+      var reader = new FileReader();
+      reader.onload = function(ev) {
+        pendingUploads.push(ev.target.result);
+        renderUploadPreview();
+      };
+      reader.readAsDataURL(file);
+    }
+  }
+});
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    if (document.getElementById('upload-overlay').classList.contains('show')) closeUpload();
+    else if (document.getElementById('choice-popup').classList.contains('show')) closeChoice();
+    else if (document.getElementById('del-overlay').classList.contains('show')) closeDelConfirm();
+    else if (document.getElementById('lb').classList.contains('show')) closeLb();
+  }
+});
+
+render();
+</script>
+</body>
+</html>

@@ -143,6 +143,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans G
 .nk-img-result{border-top-color:var(--green)}
 .nk-text-gen{border-top-color:var(--indigo)}
 .nk-text-result{border-top-color:var(--teal)}
+.nk-output{border-top-color:var(--green)}
 .nk-img-result.st-done{border-top-color:var(--green)}
 .nk-text-result.st-done{border-top-color:var(--teal)}
 
@@ -236,6 +237,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans G
 .wf-add-opt{padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer;
   border-radius:6px;transition:.1s;display:flex;align-items:center;gap:7px}
 .wf-add-opt:hover{background:var(--purpleDim)}
+.wf-add-divider{height:1px;background:var(--border);margin:4px 8px}
 .wf-add-dot{width:8px;height:8px;border-radius:50%}
 /* Edit inspector fields */
 .wfi-edit-row{margin-bottom:12px}
@@ -303,6 +305,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans G
         <div class="wf-add-dot" style="background:var(--rose)"></div>
         样片
       </div>
+      <div class="wf-add-divider"></div>
       <div class="wf-add-opt" onclick="addWfNode('image-input')">
         <div class="wf-add-dot" style="background:var(--blue)"></div>
         图片
@@ -311,6 +314,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans G
         <div class="wf-add-dot" style="background:var(--slate)"></div>
         文字
       </div>
+      <div class="wf-add-divider"></div>
       <div class="wf-add-opt" onclick="addWfNode('img-gen')">
         <div class="wf-add-dot" style="background:var(--purple)"></div>
         生图
@@ -318,6 +322,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans G
       <div class="wf-add-opt" onclick="addWfNode('text-gen')">
         <div class="wf-add-dot" style="background:var(--indigo)"></div>
         生文
+      </div>
+      <div class="wf-add-divider"></div>
+      <div class="wf-add-opt" onclick="addWfNode('output')">
+        <div class="wf-add-dot" style="background:var(--green)"></div>
+        输出
       </div>
     </div>
   </div>
@@ -341,18 +350,18 @@ const MODELS = [
 ];
 const SAMPLE_IMGS = ['img/样图1.jpg','img/样图2.jpg','img/样图3.jpg'];
 const IMGS = [
-  {id:1,  img:SAMPLE_IMGS[0], e:'👗', bg:'linear-gradient(160deg,#1e1b4b,#4c1d95)', lk:'2.3k', src:'@outfit_daily'},
-  {id:2,  img:SAMPLE_IMGS[1], e:'🧥', bg:'linear-gradient(160deg,#064e3b,#065f46)', lk:'1.8k', src:'@style_ootd'},
-  {id:3,  img:SAMPLE_IMGS[2], e:'👔', bg:'linear-gradient(160deg,#1e3a5f,#1e40af)', lk:'3.1k', src:'@fashion_inspo'},
-  {id:4,  img:SAMPLE_IMGS[0], e:'🥻', bg:'linear-gradient(160deg,#4a1942,#7e1d6c)', lk:'4.5k', src:'@outfit_daily'},
-  {id:5,  img:SAMPLE_IMGS[1], e:'🩱', bg:'linear-gradient(160deg,#7c2d12,#9a3412)', lk:'1.2k', src:'@style_ootd'},
-  {id:6,  img:SAMPLE_IMGS[2], e:'🧣', bg:'linear-gradient(160deg,#1f2937,#374151)', lk:'2.8k', src:'@fashion_inspo'},
-  {id:7,  img:SAMPLE_IMGS[0], e:'👘', bg:'linear-gradient(160deg,#701a75,#a21caf)', lk:'5.2k', src:'@outfit_daily'},
-  {id:8,  img:SAMPLE_IMGS[1], e:'🩴', bg:'linear-gradient(160deg,#78350f,#92400e)', lk:'980',  src:'@style_ootd'},
-  {id:9,  img:SAMPLE_IMGS[2], e:'🧤', bg:'linear-gradient(160deg,#14532d,#166534)', lk:'1.5k', src:'@fashion_inspo'},
-  {id:10, img:SAMPLE_IMGS[0], e:'👠', bg:'linear-gradient(160deg,#831843,#9d174d)', lk:'3.7k', src:'@outfit_daily'},
-  {id:11, img:SAMPLE_IMGS[1], e:'🎩', bg:'linear-gradient(160deg,#1e1b4b,#312e81)', lk:'2.1k', src:'@style_ootd'},
-  {id:12, img:SAMPLE_IMGS[2], e:'💼', bg:'linear-gradient(160deg,#0f172a,#1e293b)', lk:'1.9k', src:'@fashion_inspo'},
+  {id:1,  img:SAMPLE_IMGS[0], e:'👗', bg:'linear-gradient(160deg,#1e1b4b,#4c1d95)', lk:'2.3k', src:'@outfit_daily', date:'2026-07-06'},
+  {id:2,  img:SAMPLE_IMGS[1], e:'🧥', bg:'linear-gradient(160deg,#064e3b,#065f46)', lk:'1.8k', src:'@style_ootd', date:'2026-07-06'},
+  {id:3,  img:SAMPLE_IMGS[2], e:'👔', bg:'linear-gradient(160deg,#1e3a5f,#1e40af)', lk:'3.1k', src:'@fashion_inspo', date:'2026-07-06'},
+  {id:4,  img:SAMPLE_IMGS[0], e:'🥻', bg:'linear-gradient(160deg,#4a1942,#7e1d6c)', lk:'4.5k', src:'@outfit_daily', date:'2026-07-05'},
+  {id:5,  img:SAMPLE_IMGS[1], e:'🩱', bg:'linear-gradient(160deg,#7c2d12,#9a3412)', lk:'1.2k', src:'@style_ootd', date:'2026-07-05'},
+  {id:6,  img:SAMPLE_IMGS[2], e:'🧣', bg:'linear-gradient(160deg,#1f2937,#374151)', lk:'2.8k', src:'@fashion_inspo', date:'2026-07-05'},
+  {id:7,  img:SAMPLE_IMGS[0], e:'👘', bg:'linear-gradient(160deg,#701a75,#a21caf)', lk:'5.2k', src:'@outfit_daily', date:'2026-07-04'},
+  {id:8,  img:SAMPLE_IMGS[1], e:'🩴', bg:'linear-gradient(160deg,#78350f,#92400e)', lk:'980',  src:'@style_ootd', date:'2026-07-04'},
+  {id:9,  img:SAMPLE_IMGS[2], e:'🧤', bg:'linear-gradient(160deg,#14532d,#166534)', lk:'1.5k', src:'@fashion_inspo', date:'2026-07-04'},
+  {id:10, img:SAMPLE_IMGS[0], e:'👠', bg:'linear-gradient(160deg,#831843,#9d174d)', lk:'3.7k', src:'@outfit_daily', date:'2026-07-03'},
+  {id:11, img:SAMPLE_IMGS[1], e:'🎩', bg:'linear-gradient(160deg,#1e1b4b,#312e81)', lk:'2.1k', src:'@style_ootd', date:'2026-07-03'},
+  {id:12, img:SAMPLE_IMGS[2], e:'💼', bg:'linear-gradient(160deg,#0f172a,#1e293b)', lk:'1.9k', src:'@fashion_inspo', date:'2026-07-03'},
 ];
 const ASSETS = [
   {e:'🧍', bg:'linear-gradient(160deg,#1e1b4b,#4c1d95)'},
@@ -377,7 +386,7 @@ let wfCvsDrag  = null;
 let wfDrawing  = null;   // { srcId, tempPathEl } while drawing a connection
 const wfVp = document.getElementById('wf-vp');
 
-const KIND_LABEL = { model:'模特', sample:'样片', 'image-input':'图片', 'text-input':'文字', 'img-gen':'生图', 'img-result':'生图结果', 'text-gen':'生文', 'text-result':'生文结果', input:'输入', agent:'生图', output:'输出' };
+const KIND_LABEL = { model:'模特', sample:'样片', 'image-input':'图片', 'text-input':'文字', 'img-gen':'生图', 'text-gen':'生文', input:'输入', agent:'生图', output:'输出' };
 
 // ── Init ──
 console.log('S4 init start, modelId:', modelId, 'imgId:', imgId);
@@ -386,7 +395,7 @@ document.getElementById('wf-name-display').textContent = wfName;
 
 // Nav back
 document.getElementById('hdr-logo').addEventListener('click', () => {
-  window.location.href = 's2-workspace.html?model=' + curModel.id;
+  window.location.href = 's1-landing.html';
 });
 
 // Breadcrumb clicks
@@ -394,7 +403,7 @@ document.getElementById('wf-model-bc').addEventListener('click', () => {
   window.location.href = 's1-landing.html';
 });
 document.getElementById('wf-bc-ws').addEventListener('click', () => {
-  window.location.href = 's2-workspace.html?model=' + curModel.id;
+  window.location.href = 's1-landing.html';
 });
 document.getElementById('wf-bc-wf').addEventListener('click', () => {
   window.location.href = 's3-workflow.html?model=' + curModel.id + '&img=' + imgId + '&tpl=' + tplId;
@@ -437,34 +446,42 @@ function nodeThumbHtml(n) {
     const txt = (n.text || '').slice(0, 80) + ((n.text || '').length > 80 ? '…' : '');
     return `<div class="wf-node-sub" style="margin-top:6px;font-size:10px;white-space:pre-wrap">${txt || '（空）'}</div>`;
   }
-  // img-result / text-result: show result
-  if ((n.kind === 'img-result' || n.kind === 'text-result') && n.state === 'done') {
-    if (n.resultImg) {
-      return `<div class="wf-node-thumb"><img src="${n.resultImg}" style="width:100%;height:100%;object-fit:contain;display:block;cursor:zoom-in" alt="" onclick="openLb('${n.resultImg}');event.stopPropagation()"></div>`;
-    }
-    if (n.resultText) {
-      const txt = (n.resultText || '').slice(0, 80) + ((n.resultText || '').length > 80 ? '…' : '');
-      return `<div class="wf-node-sub" style="margin-top:6px;font-size:10px;white-space:pre-wrap">${txt}</div>`;
-    }
-    return `<div class="wf-node-sub" style="margin-top:8px">✓ 已完成</div>`;
-  }
-  if ((n.kind === 'img-result' || n.kind === 'text-result') && n.state === 'running') {
-    return `<div class="wf-node-sub" style="margin-top:8px">
-      <span style="color:var(--blue)">⟳</span> AI 生成中…</div>`;
-  }
-  if (n.kind === 'img-result' || n.kind === 'text-result') {
-    return `<div class="wf-node-sub" style="margin-top:8px">等待生成…</div>`;
-  }
-  // img-gen / text-gen: show prompt + disabled generate button (edit mode)
+  // img-gen / text-gen: unified gen+result node (3 states)
   if (n.kind === 'img-gen' || n.kind === 'text-gen') {
-    const lines = (n.prompt || '').slice(0, 56) + (n.prompt?.length > 56 ? '…' : '');
-    const outId = n.links[0];
-    const out = wfNodes.find(x => x.id === outId);
-    const isRunning = out && out.state === 'running';
-    const btnText = isRunning ? '生成中…' : (n.kind === 'img-gen' ? '生成图片' : '生成文字');
-    return `<div class="wf-node-sub" style="margin-top:6px;font-size:10px">${lines}</div>
-      <button class="gen-btn" style="width:100%;margin-top:8px" disabled
-        onclick="generateNode('${n.id}',this);event.stopPropagation()">${btnText}</button>`;
+    var html = '';
+    if (n.state === 'done') {
+      if (n.resultImg) {
+        html += '<div class="wf-node-thumb"><img src="' + n.resultImg + '" style="width:100%;height:100%;object-fit:contain;display:block;cursor:zoom-in" alt="" onclick="openLb(\'' + n.resultImg + '\');event.stopPropagation()"></div>';
+      } else if (n.resultText) {
+        var txt = (n.resultText || '').slice(0, 80) + ((n.resultText || '').length > 80 ? '…' : '');
+        html += '<div class="wf-node-sub" style="margin-top:6px;font-size:10px;white-space:pre-wrap">' + txt + '</div>';
+      }
+      html += '<button class="gen-btn" style="width:100%;margin-top:8px" onclick="generateNode(\'' + n.id + '\',this);event.stopPropagation()">重新生成</button>';
+      return html;
+    }
+    if (n.state === 'running') {
+      return '<div class="gen-ing"><div class="ring"></div> AI 生成中…</div>';
+    }
+    // idle
+    var lines = (n.prompt || '').slice(0, 56) + ((n.prompt || '').length > 56 ? '…' : '');
+    html = '<div class="wf-node-sub" style="margin-top:6px;font-size:10px">' + lines + '</div>';
+    html += '<button class="gen-btn" style="width:100%;margin-top:8px" onclick="generateNode(\'' + n.id + '\',this);event.stopPropagation()">' + (n.kind === 'img-gen' ? '生成图片' : '生成文字') + '</button>';
+    return html;
+  }
+  // Output: pass-through indicator with configured buttons
+  if (n.kind === 'output') {
+    var oc = n.outputConfig || { toContent: true, toModelAssets: false };
+    var srcNode = wfNodes.find(function(x){ return (x.links||[]).indexOf(n.id) !== -1; });
+    var srcDone = srcNode && srcNode.state === 'done';
+    var disabled = srcDone ? '' : ' disabled';
+    var opacity = srcDone ? '' : 'opacity:.4;';
+    var btn = '';
+    if (oc.toContent) {
+      btn = '<button class="btn sm" style="width:100%;margin-top:6px;background:#16a34a;color:#fff;justify-content:center;' + opacity + '"' + disabled + ' onclick="saveOutput(\'' + n.id + '\');event.stopPropagation()">保存至内容列表</button>';
+    } else if (oc.toModelAssets) {
+      btn = '<button class="btn sm" style="width:100%;margin-top:6px;background:var(--purple);color:#fff;justify-content:center;' + opacity + '"' + disabled + ' onclick="saveOutput(\'' + n.id + '\');event.stopPropagation()">保存至模特资产</button>';
+    }
+    return `<div class="wf-node-sub" style="margin-top:8px;font-size:10px;color:var(--text3);text-align:center;line-height:1.5">将输入节点的内容<br>输出至工作流外</div>${btn}`;
   }
   return `<div class="wf-node-sub" style="margin-top:8px">···</div>`;
 }
@@ -511,7 +528,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); }
 
   // Build input/output legend for gen nodes
   function buildGenIOLegend(n, id) {
-    var kindColor = {model:'#d97706',sample:'#e11d48','image-input':'#2563eb','text-input':'#475569','img-gen':'#7c3aed','img-result':'#16a34a','text-gen':'#4f46e5','text-result':'#0d9488'};
+    var kindColor = {model:'#d97706',sample:'#e11d48','image-input':'#2563eb','text-input':'#475569','img-gen':'#7c3aed','text-gen':'#4f46e5'};
     var inputs = [];
     var outputs = [];
     wfNodes.forEach(function(x){
@@ -742,8 +759,17 @@ function finishDrawConnection(e, targetId) {
   if (!wfDrawing) return;
   if (wfDrawing.srcId === targetId) { cancelDrawConnection(); return; }
   const src = wfNodes.find(x => x.id === wfDrawing.srcId);
+  const tgt = wfNodes.find(x => x.id === targetId);
   if (src && !(src.links || []).includes(targetId)) {
     if (!src.links) src.links = [];
+    // Output node: only one input — remove any existing incoming connection
+    if (tgt && tgt.kind === 'output') {
+      wfNodes.forEach(function(other) {
+        if (other.links && other.links.includes(targetId)) {
+          other.links = other.links.filter(function(lid) { return lid !== targetId; });
+        }
+      });
+    }
     src.links.push(targetId);
     renderWfCanvas();
     renderWfLinks();
@@ -911,11 +937,41 @@ function renderWfInspector(id) {
           <option ${n.model==='claude-sonnet-5'?'selected':''}>claude-sonnet-5</option>
           <option>doubao-pro</option>`}
         </select>
+      </div>`;
+    if (n.kind === 'img-gen') {
+      bodyHtml += `
+      <div class="wfi-edit-row">
+        <label class="wfi-edit-label">分辨率</label>
+        <select class="wfi-edit-sel" onchange="updateWfNodeField('${id}','resolution',this.value)">
+          <option ${n.resolution==='1024x1024'?'selected':''}>1024x1024</option>
+          <option ${n.resolution==='512x512'?'selected':''}>512x512</option>
+        </select>
       </div>
       <div class="wfi-edit-row">
-        <button class="gen-btn" style="width:100%" disabled
-          onclick="generateNode('${id}',this);event.stopPropagation()">${n.kind === 'img-gen' ? '生成图片' : '生成文字'}</button>
+        <label class="wfi-edit-label">尺寸</label>
+        <select class="wfi-edit-sel" onchange="updateWfNodeField('${id}','size',this.value)">
+          <option ${n.size==='1:1'?'selected':''}>1:1</option>
+          <option ${n.size==='3:4'?'selected':''}>3:4</option>
+          <option ${n.size==='4:3'?'selected':''}>4:3</option>
+        </select>
       </div>`;
+    }
+    bodyHtml += `
+      <div class="wfi-edit-row">`;
+    if (n.state === 'running') {
+      bodyHtml += '<div class="gen-ing"><div class="ring"></div> AI 生成中…</div>';
+    } else {
+      bodyHtml += '<button class="gen-btn" style="width:100%" onclick="generateNode(\'' + id + '\',this);event.stopPropagation()">' + (n.state === 'done' ? '重新生成' : (n.kind === 'img-gen' ? '生成图片' : '生成文字')) + '</button>';
+    }
+    bodyHtml += '</div>';
+    if (n.state === 'done') {
+      if (n.resultImg) {
+        bodyHtml += '<div style="font-size:11px;font-weight:600;color:var(--text2);margin:14px 0 6px">结果图片</div><div style="border-radius:9px;overflow:hidden;border:1px solid var(--border)"><img src="' + n.resultImg + '" style="width:100%;display:block;cursor:pointer" alt="" onclick="openLb(\'' + n.resultImg + '\');event.stopPropagation()"></div>';
+      }
+      if (n.resultText) {
+        bodyHtml += '<div style="font-size:11px;font-weight:600;color:var(--text2);margin:14px 0 6px">结果文字</div><div style="font-size:12px;white-space:pre-wrap;padding:10px;background:var(--bg3);border-radius:var(--rs);border:1px solid var(--border)">' + n.resultText + '</div>';
+      }
+    }
   }
 
   if (n.kind === 'image-input') {
@@ -940,11 +996,25 @@ function renderWfInspector(id) {
     bodyHtml += '<div style="font-size:11px;font-weight:600;color:var(--text2);margin-bottom:6px">文字内容</div>'
       + '<textarea class="ta" id="insp-txt-' + n.id + '" oninput="updateWfNodeField(\'' + n.id + '\',\'text\',this.value)" style="min-height:100px">' + (n.text || '') + '</textarea>';
   }
-  if (n.kind === 'model' || n.kind === 'sample' && n.assets) {
-    bodyHtml += buildGenIOLegend(n, id) + `
-      <div style="font-size:11px;font-weight:600;color:var(--text2);margin:14px 0 6px">资产图片（勾选下方单选切换节点显示）</div>
+  if ((n.kind === 'model' || n.kind === 'sample') && n.assets) {
+    bodyHtml = buildGenIOLegend(n, id);
+    const label = n.kind === 'model' ? '模特资产' : '样片资产';
+    // Date filter for sample nodes
+    var dateHtml = '';
+    var filteredAssets = n.assets;
+    if (n.kind === 'sample') {
+      var selDate = n.filterDate || '2026-07-06';
+      if (!n.filterDate) n.filterDate = selDate;
+      filteredAssets = IMGS.filter(function(i){ return i.date === selDate; }).map(function(i){ return i.img; });
+      dateHtml = '<div class="wfi-row"><label class="wfi-label">日期</label>'
+        + '<input type="date" class="model-sel" value="' + selDate + '" onchange="updateSampleDate(\'' + id + '\',this.value)" style="padding:4px 6px">'
+        + '</div>';
+    }
+    bodyHtml += `
+      <div style="font-size:13px;font-weight:600;margin-bottom:8px">${n.title}</div>
+      ${n.kind === 'model' ? buildLookSelector(n) : dateHtml}
       <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px">
-        ${n.assets.map(src => `
+        ${filteredAssets.map(src => `
           <div>
             <div style="aspect-ratio:1/1;border-radius:8px 8px 0 0;overflow:hidden;background:var(--bg)">
               <img src="${src}" style="width:100%;height:100%;object-fit:contain;display:block;cursor:pointer" alt="" onclick="openLb('${src}');event.stopPropagation()">
@@ -954,14 +1024,31 @@ function renderWfInspector(id) {
               选中
             </label>
           </div>`).join('')}
-      </div>`;
+      </div>
+      <div class="wfi-hint" style="margin-top:8px">${label} — 勾选下方单选切换节点显示</div>`;
   }
 
-  if ((n.kind === 'img-result' || n.kind === 'text-result') && n.state === 'done' && n.resultImg) {
+  // Output node config
+  if (n.kind === 'output') {
+    if (!n.outputConfig) n.outputConfig = { toContent: true, toModelAssets: false };
+    var oc = n.outputConfig;
+    var sel = oc.toContent ? 'toContent' : 'toModelAssets';
     bodyHtml += `
-      <div style="font-size:11px;font-weight:600;color:var(--text2);margin:14px 0 6px">结果图片</div>
-      <div style="border-radius:9px;overflow:hidden;border:1px solid var(--border)">
-        <img src="${n.resultImg}" style="width:100%;display:block;cursor:pointer" alt="" onclick="openLb('${n.resultImg}');event.stopPropagation()">
+      <div style="border-top:1px solid var(--border);margin:14px 0 10px"></div>
+      <div style="font-size:11px;font-weight:600;color:var(--text2);margin-bottom:10px">输出设置</div><div style="font-size:10px;color:var(--text3);line-height:1.5;margin-bottom:10px">将输入节点的内容输出至工作流外</div>
+      <label style="display:flex;align-items:center;gap:8px;padding:6px 0;cursor:pointer;font-size:12px" onclick="event.stopPropagation()">
+        <input type="radio" name="output-cfg-${id}" ${sel==='toContent'?'checked':''} onchange="updateOutputConfig('${id}','toContent')" style="accent-color:var(--purple);width:13px;height:13px">
+        输出至内容
+      </label>
+      <div style="margin-left:20px;margin-bottom:6px;font-size:10px;color:var(--text3);line-height:1.7">
+        自动同步至生成图文内容第四步结果 · 画布显示"保存至内容列表"按钮
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;padding:6px 0;cursor:pointer;font-size:12px" onclick="event.stopPropagation()">
+        <input type="radio" name="output-cfg-${id}" ${sel==='toModelAssets'?'checked':''} onchange="updateOutputConfig('${id}','toModelAssets')" style="accent-color:var(--purple);width:13px;height:13px">
+        输出至模特资产
+      </label>
+      <div style="margin-left:20px;margin-bottom:6px;font-size:10px;color:var(--text3);line-height:1.7">
+        画布显示"保存至模特资产"按钮
       </div>`;
   }
 
@@ -989,6 +1076,21 @@ function updateNodeModel(id, val) {
   if (n) n.model = val;
 }
 
+function updateOutputConfig(id, key) {
+  const n = wfNodes.find(x => x.id === id);
+  if (!n) return;
+  if (!n.outputConfig) n.outputConfig = { toContent: true, toModelAssets: false };
+  n.outputConfig.toContent = (key === 'toContent');
+  n.outputConfig.toModelAssets = (key === 'toModelAssets');
+  renderWfCanvas();
+  renderWfInspector(id);
+}
+
+function updateSampleDate(id, date) {
+  const n = wfNodes.find(x => x.id === id);
+  if (n) { n.filterDate = date; renderWfInspector(id); }
+}
+
 const DEFAULT_PROMPTS = {
   n04: '将图中人物替换为指定模特，保留原有服装与背景，写实风格，高清细节，自然光影',
   n06: '参考原图人物生活场景，生成一张高度写实风的AI人像写真。人物应保持参考图的画面架构，头发、表情、姿态、气质自然不造作，体现现代都市时尚感。',
@@ -1005,30 +1107,25 @@ function resetPrompt(id) {
 function generateNode(id, btn) {
   const n = wfNodes.find(x => x.id === id);
   if (!n) return;
-  const outId = n.links[0];
-  const out   = wfNodes.find(x => x.id === outId);
-  if (!out) return;
 
-  out.state = 'running';
+  n.state = 'running';
   btn.disabled = true;
   btn.textContent = '生成中…';
   renderWfCanvas();
   setTimeout(() => renderWfInspector(id), 50);
 
   setTimeout(() => {
-    out.state = 'done';
+    n.state = 'done';
     btn.disabled = false;
-    btn.textContent = n.kind === 'img-gen' ? '生成图片' : '生成文字';
+    btn.textContent = '重新生成';
     if (n.kind === 'img-gen') {
-      out.resultImg = 'img/Gemini_Generated_Image_9lp8mu9lp8mu9lp8.png';
+      n.resultImg = 'img/Gemini_Generated_Image_9lp8mu9lp8mu9lp8.png';
     }
     if (n.kind === 'text-gen') {
-      out.resultText = '这是一段AI生成的示例文字结果。';
+      n.resultText = '这是一段AI生成的示例文字结果。';
     }
     renderWfCanvas();
-    wfSelNode = outId;
-    renderWfCanvas();
-    renderWfInspector(outId);
+    renderWfInspector(id);
   }, 2500);
 }
 
@@ -1085,19 +1182,7 @@ function changeWfNodeKind(id, newKind) {
 function deleteWfNode(id) {
   const node = wfNodes.find(x => x.id === id);
   if (!node) return;
-  // Prevent manual deletion of result nodes
-  if (node.kind === 'img-result' || node.kind === 'text-result') return;
   if (!confirm('确定要删除此节点吗？')) return;
-  // If deleting a gen node, cascade-delete its result node
-  if (node.kind === 'img-gen' || node.kind === 'text-gen') {
-    (node.links || []).forEach(tid => {
-      const rn = wfNodes.find(x => x.id === tid);
-      if (rn && (rn.kind === 'img-result' || rn.kind === 'text-result')) {
-        wfNodes.forEach(n2 => { n2.links = (n2.links || []).filter(t2 => t2 !== tid); });
-        wfNodes = wfNodes.filter(x => x.id !== tid);
-      }
-    });
-  }
   // Remove node
   wfNodes = wfNodes.filter(x => x.id !== id);
   // Remove links pointing to this node
@@ -1132,7 +1217,7 @@ function addWfNode(kind) {
 
   const id   = generateNextNodeId();
   const step = generateNextStep();
-  const titleMap = { model:'模特', sample:'样片', 'image-input':'图片', 'text-input':'文字', 'img-gen':'生图', 'text-gen':'生文' };
+  const titleMap = { model:'模特', sample:'样片', 'image-input':'图片', 'text-input':'文字', 'img-gen':'生图', 'text-gen':'生文', 'output':'输出' };
   // Place new node in the visible viewport center
   const vp = document.getElementById("wf-vp");
   const x = Math.max(60, vp.scrollLeft + vp.clientWidth / 2 - 110);
@@ -1150,6 +1235,8 @@ function addWfNode(kind) {
   if (kind === 'img-gen') {
     newNode.prompt = '';
     newNode.model = 'doubao-seedream-4.5';
+    newNode.resolution = '1024x1024';
+    newNode.size = '1:1';
   }
   if (kind === 'text-gen') {
     newNode.prompt = '';
@@ -1157,22 +1244,6 @@ function addWfNode(kind) {
   }
 
   wfNodes.push(newNode);
-
-  // Auto-create result node for gen types
-  if (kind === 'img-gen') {
-    const rid = generateNextNodeId();
-    const rstep = generateNextStep();
-    const resultNode = { id: rid, step: rstep, kind: 'img-result', title: '生图结果', x: x + 340, y: y, links: [], state: 'waiting' };
-    newNode.links.push(rid);
-    wfNodes.push(resultNode);
-  }
-  if (kind === 'text-gen') {
-    const rid = generateNextNodeId();
-    const rstep = generateNextStep();
-    const resultNode = { id: rid, step: rstep, kind: 'text-result', title: '生文结果', x: x + 340, y: y, links: [], state: 'waiting' };
-    newNode.links.push(rid);
-    wfNodes.push(resultNode);
-  }
 
   renderWfCanvas();
   renderWfLinks();

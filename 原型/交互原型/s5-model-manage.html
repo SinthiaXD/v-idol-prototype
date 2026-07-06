@@ -41,6 +41,31 @@ body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans G
 .bs{background:var(--bg3);color:var(--text);border:1px solid var(--border2)}.bs:hover{border-color:var(--purple)}
 .bgh{background:transparent;color:var(--text2);border:1px solid var(--border)}.bgh:hover{background:var(--bg3)}
 .sm{padding:5px 12px;font-size:11px}
+.bdanger{background:#ef4444;color:#fff}.bdanger:hover{background:#dc2626}
+
+/* ── Makeup Look Tabs ── */
+.look-bar{background:var(--bg1);border-bottom:1px solid var(--border);
+  padding:0 20px;display:flex;align-items:center;gap:0;flex-shrink:0;overflow-x:auto;min-height:44px}
+.look-bar::-webkit-scrollbar{height:2px}
+.look-tab{position:relative;padding:12px 20px;font-size:13px;font-weight:600;
+  color:var(--text3);cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;
+  transition:.15s;display:flex;align-items:center;gap:6px;flex-shrink:0}
+.look-tab:hover{color:var(--text);background:var(--purpleDim)}
+.look-tab.active{color:var(--purple);border-bottom-color:var(--purple)}
+.look-tab-add{color:var(--text3);padding:12px 14px;cursor:pointer;font-size:18px;
+  font-weight:300;transition:.15s;flex-shrink:0;border-bottom:2px solid transparent;line-height:1}
+.look-tab-add:hover{color:var(--purple);background:var(--purpleDim)}
+.look-tab-del{display:none;width:16px;height:16px;border-radius:50%;
+  background:#ef4444;color:#fff;align-items:center;justify-content:center;
+  font-size:9px;line-height:1;cursor:pointer;border:none;margin-left:2px;flex-shrink:0}
+.look-bar.editing .look-tab-del{display:flex}
+.look-bar.editing .look-tab{cursor:default}
+.look-bar-actions{margin-left:auto;display:flex;align-items:center;gap:8px;flex-shrink:0}
+.look-bar-actions .lk-act{font-size:12px;color:var(--purple);cursor:pointer;font-weight:600;white-space:nowrap}
+.look-bar-actions .lk-act:hover{text-decoration:underline}
+.look-bar-hint{font-size:11px;color:var(--amber);font-weight:600;white-space:nowrap;
+  margin-left:8px;background:var(--amberDim);padding:3px 10px;border-radius:10px;display:none}
+.look-bar.editing .look-bar-hint{display:block}
 
 /* Workspace */
 .ws-body{flex:1;overflow-y:auto;padding:18px 22px}
@@ -56,22 +81,31 @@ body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans G
 .tc-add{border-style:dashed;border-color:var(--border2);flex-direction:column;gap:5px;
   color:var(--text3);height:110px;display:flex;justify-content:center;align-items:center}
 .tc-add:hover{border-color:var(--purple);color:var(--purple);background:var(--purpleDim)}
+/* Empty state */
+.empty-state{text-align:center;padding:32px 20px;color:var(--text3)}
+.empty-state .empty-icon{font-size:36px;margin-bottom:8px}
+.empty-state .empty-text{font-size:12px;line-height:1.6}
+.empty-state .empty-link{color:var(--purple);cursor:pointer;font-weight:600}
+.empty-state .empty-link:hover{text-decoration:underline}
+
 .lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:9px}
 .imgc{border-radius:var(--r);overflow:hidden;cursor:pointer;border:2px solid transparent;transition:.15s;position:relative}
 .imgc:hover{border-color:var(--border2)}.imgc.on{border-color:var(--green)}
 .img-th{aspect-ratio:1/1;width:100%;display:flex;align-items:center;justify-content:center;font-size:28px;position:relative;background:var(--bg1)}
 img.img-cover{width:100%;height:100%;object-fit:contain;display:block;position:absolute;top:0;left:0;cursor:zoom-in}
 .img-ft{background:var(--bg1);padding:5px 8px;display:flex;align-items:center}
-.img-src{font-size:10px;color:var(--text3);line-height:1.6}
+.img-src{font-size:10px;color:var(--text3);line-height:1.6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
 .img-act{display:none;font-size:10px;font-weight:600;color:#fff;cursor:pointer;white-space:nowrap;
   background:var(--purple);padding:0 8px;border-radius:3px;margin:0 auto;line-height:1.6}
 .imgc:hover .img-src{display:block}
 .imgc:hover .img-act{display:none}
+.img-src-inp{width:100%;font-size:10px;font-family:inherit;color:var(--text);border:1px solid var(--purple);border-radius:3px;padding:1px 4px;outline:none;background:var(--bg1)}
 .chk{width:18px;height:18px;border-radius:50%;
   background:var(--green);color:#fff;display:none;align-items:center;justify-content:center;
   font-size:9px;font-weight:700;flex-shrink:0;margin-left:auto}
 .imgc.on .chk{display:flex}
 .photo-editing .imgc .chk{display:flex;background:#d0d0d6;color:var(--text2)}
+.photo-editing .img-src{cursor:text;border-bottom:1px dashed var(--purple);color:var(--purple)}
 .photo-editing .imgc.on .chk{display:flex;background:var(--green);color:#fff}
 .del-bar{background:var(--bg1);border-top:1px solid var(--border);
   padding:11px 22px;display:none;align-items:center;gap:14px;justify-content:flex-end;
@@ -82,12 +116,8 @@ img.img-cover{width:100%;height:100%;object-fit:contain;display:block;position:a
 .wf-tag{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);
   background:rgba(22,163,74,.88);color:#fff;font-size:9px;font-weight:700;
   padding:2px 9px;border-radius:10px;white-space:nowrap;pointer-events:none}
-.fab{background:var(--bg1);border-top:1px solid var(--border);
-  padding:11px 22px;display:none;align-items:center;gap:14px;justify-content:flex-end;
-  box-shadow:0 -2px 12px rgba(0,0,0,.05);flex-shrink:0}
-.fab.on{display:flex}
-.fab-hint{font-size:12px;color:var(--text2);margin-right:auto}
-.fab-hint b{color:var(--text)}
+
+
 /* Lightbox */
 .lb{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.85);
   display:none;align-items:center;justify-content:center;cursor:zoom-out}
@@ -100,12 +130,13 @@ img.img-cover{width:100%;height:100%;object-fit:contain;display:block;position:a
 .lb-actions{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
 .lb-act{background:rgba(255,255,255,.15);color:#fff;border:none;padding:8px 16px;border-radius:6px;font-size:12px;cursor:pointer;font-family:inherit;transition:.15s;display:flex;align-items:center;gap:5px}
 .lb-act:hover{background:rgba(255,255,255,.3)}
-/* Workflow modal */
+
+/* Modal */
 .modal-overlay{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.4);
   display:none;align-items:center;justify-content:center}
 .modal-overlay.show{display:flex}
 .modal{background:var(--bg1);border-radius:var(--r);padding:20px 24px;
-  box-shadow:0 4px 24px rgba(0,0,0,.12);min-width:260px}
+  box-shadow:0 4px 24px rgba(0,0,0,.12);min-width:280px}
 .modal h4{font-size:14px;font-weight:700;margin-bottom:6px}
 .modal .sub{font-size:11px;color:var(--text3);margin-bottom:16px}
 .modal-opt{display:flex;flex-direction:column;gap:8px}
@@ -113,11 +144,16 @@ img.img-cover{width:100%;height:100%;object-fit:contain;display:block;position:a
   padding:10px 14px;font-size:13px;font-weight:600;cursor:pointer;text-align:center;
   transition:.15s}
 .modal-opt .mo:hover{border-color:var(--purple);background:var(--purpleDim);color:var(--purple)}
+.modal-inp{width:100%;padding:8px 12px;border:1.5px solid var(--border);border-radius:var(--rs);
+  font-size:13px;font-family:inherit;outline:none;margin-bottom:12px;transition:.15s}
+.modal-inp:focus{border-color:var(--purple)}
+.modal-acts{display:flex;gap:8px;justify-content:flex-end}
 .tc-del{position:absolute;top:4px;right:4px;width:18px;height:18px;border-radius:50%;
   background:#ef4444;color:#fff;display:none;align-items:center;justify-content:center;
   font-size:10px;line-height:1;cursor:pointer;border:none;transition:.15s}
 .tc-del:hover{background:#dc2626}
 .editing .tc-del{display:flex}
+
 /* Upload modal */
 .upload-overlay{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.4);
   display:none;align-items:center;justify-content:center}
@@ -140,6 +176,7 @@ img.img-cover{width:100%;height:100%;object-fit:contain;display:block;position:a
 .upload-preview-item .rm{position:absolute;top:2px;right:2px;width:16px;height:16px;border-radius:50%;
   background:rgba(0,0,0,.55);color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center;
   cursor:pointer;border:none;line-height:1}
+
 </style>
 </head>
 <body>
@@ -152,30 +189,36 @@ img.img-cover{width:100%;height:100%;object-fit:contain;display:block;position:a
       <span id="ws-model-name" class="bc-lnk"></span>
       <span class="muted">· 模特管理</span>
     </div>
-    <div class="hdr-r">
-      <button class="btn bp sm" onclick="saveModelAssets()">保存</button>
-      <button class="btn bgh sm" onclick="window.location.href='s1-landing.html'">切换账号</button>
-    </div>
   </div>
-  <div class="ws-body">
-    <div class="sec-hd">
-      <h3>工作流</h3>
-      <span class="sec-link" id="tpl-manage" onclick="toggleEdit()">管理</span>
-    </div>
-    <div class="tpl-row" id="tpl-row"></div>
 
-    <div class="sec-hd">
-      <h3>模特资产</h3>
-      <span class="sec-link" id="photo-manage" onclick="togglePhotoEdit()">管理</span>
+  <!-- ── 妆造 Tab Bar ── -->
+  <div class="look-bar" id="look-bar"></div>
+
+  <div class="ws-body" id="ws-body">
+    <div id="workflow-section">
+      <div class="sec-hd">
+        <h3>工作流</h3>
+        <span class="sec-link" id="tpl-manage" onclick="toggleTplEdit()">管理</span>
+      </div>
+      <div class="tpl-row" id="tpl-row"></div>
     </div>
-    <div class="lib-grid" id="model-photo-grid"></div>
+
+    <div id="asset-section">
+      <div class="sec-hd">
+        <h3>模特资产</h3>
+        <span class="sec-link" id="photo-manage" onclick="togglePhotoEdit()">管理</span>
+      </div>
+      <div class="lib-grid" id="model-photo-grid"></div>
+    </div>
   </div>
+
   <div class="del-bar" id="del-bar">
     <div class="del-bar-hint">已选 <b id="del-cnt">0</b> 张</div>
     <button class="btn bs sm" onclick="clearDelSelection()">取消选择</button>
     <button class="btn bp sm" style="background:#ef4444" onclick="deleteSelected()">删除所选</button>
   </div>
 
+<!-- Lightbox -->
 <div class="lb" id="lb" onclick="closeLb()">
   <div class="lb-close" onclick="closeLb();event.stopPropagation()">✕</div>
   <img id="lb-img" src="" alt="" onclick="event.stopPropagation()">
@@ -185,11 +228,36 @@ img.img-cover{width:100%;height:100%;object-fit:contain;display:block;position:a
   </div>
 </div>
 
+<!-- New Lookup Modal -->
+<div class="modal-overlay" id="look-modal-overlay" onclick="closeLookModal(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <h4 id="look-modal-title">新建妆造</h4>
+    <div class="sub" id="look-modal-sub">为「<span id="look-modal-model"></span>」添加一个新的妆造方案</div>
+    <input class="modal-inp" id="look-name-inp" placeholder="妆造名称，如：日常妆、舞台妆、烟熏妆…" maxlength="20">
+    <div class="modal-acts">
+      <button class="btn bs sm" onclick="closeLookModal()">取消</button>
+      <button class="btn bp sm" id="look-confirm-btn" onclick="confirmLook()">确认</button>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Lookup Confirm Modal -->
+<div class="modal-overlay" id="del-look-overlay" onclick="closeDelLookModal(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <h4>删除妆造</h4>
+    <div class="sub" id="del-look-sub">确定要删除妆造「<b id="del-look-name"></b>」吗？该妆造下的所有工作流和资产将被移除。</div>
+    <div class="modal-acts">
+      <button class="btn bs sm" onclick="closeDelLookModal()">取消</button>
+      <button class="btn bdanger sm" id="del-look-confirm" onclick="confirmDeleteLook()">确认删除</button>
+    </div>
+  </div>
+</div>
+
 <!-- Upload modal -->
 <div class="upload-overlay" id="upload-overlay" onclick="closeUploadModal(event)">
   <div class="upload-modal" onclick="event.stopPropagation()">
     <h4>上传照片</h4>
-    <div class="sub">支持 JPG / PNG / WebP，可粘贴或拖拽</div>
+    <div class="sub">支持 JPG / PNG / WebP，可粘贴或拖拽 — 上传至「<b id="upload-look-label"></b>」</div>
     <div class="upload-dropzone" id="upload-dropzone"
       onclick="document.getElementById('upload-file-input').click()"
       ondragover="handleDragOver(event)"
@@ -209,65 +277,372 @@ img.img-cover{width:100%;height:100%;object-fit:contain;display:block;position:a
 </div>
 </div>
 
-
-
-
 <script>
-// ── Data ──
+// ── Data Model ──
+// Each model has multiple makeupLooks. Each look has its own workflows + photos.
 const MODELS = [
-  {id:1, name:'咔咔AI写真', acct:'@xhsstyle_xixi', img:'img/1040g2jo320ivk972m8605qgg0q20g40387e3ng0.webp', grad:'linear-gradient(160deg,#7c3aed,#ec4899)', av:'👗', photos:['img/Gemini_Generated_Image_n3z21hn3z21hn3z2.png','img/三视图.png','img/陈曦-形象照6.jpg']},
-  {id:2, name:'琴洞弦', acct:'@style_yuanyuan', img:'img/clipboard-2026-07-01T08-20-27-825Z-64087304.png', grad:'linear-gradient(160deg,#0ea5e9,#38bdf8)', av:'✨', photos:['img/Gemini_Generated_Image_n3z21hn3z21hn3z2.png','img/三视图.png','img/陈曦-形象照6.jpg']},
+  {
+    id:1, name:'咔咔AI写真', acct:'@xhsstyle_xixi',
+    img:'img/1040g2jo320ivk972m8605qgg0q20g40387e3ng0.webp',
+    grad:'linear-gradient(160deg,#7c3aed,#ec4899)', av:'👗',
+    makeupLooks: [
+      {
+        id:101, name:'日常通勤妆',
+        workflows: [
+          {id:1, name:'都市街拍', grad:'linear-gradient(160deg,#1a1a2e,#312e81)', av:'📐'},
+          {id:2, name:'半身街拍', grad:'linear-gradient(160deg,#0ea5e9,#2563eb)', av:'📸'},
+        ],
+        photos: [
+          {src:'img/Gemini_Generated_Image_n3z21hn3z21hn3z2.png', name:'三视图'},
+          {src:'img/三视图.png', name:'三视图'},
+        ]
+      },
+      {
+        id:102, name:'约会甜心妆',
+        workflows: [
+          {id:3, name:'都市街拍', grad:'linear-gradient(160deg,#1a1a2e,#312e81)', av:'📐'},
+        ],
+        photos: [
+          {src:'img/陈曦-形象照6.jpg', name:'形象照'},
+        ]
+      },
+      {
+        id:103, name:'舞台烟熏妆',
+        workflows: [],
+        photos: []
+      }
+    ]
+  },
+  {
+    id:2, name:'琴洞弦', acct:'@style_yuanyuan',
+    img:'img/clipboard-2026-07-01T08-20-27-825Z-64087304.png',
+    grad:'linear-gradient(160deg,#0ea5e9,#38bdf8)', av:'✨',
+    makeupLooks: [
+      {
+        id:201, name:'韩系淡颜妆',
+        workflows: [
+          {id:10, name:'都市街拍', grad:'linear-gradient(160deg,#1a1a2e,#312e81)', av:'📐'},
+        ],
+        photos: [
+          {src:'img/Gemini_Generated_Image_n3z21hn3z21hn3z2.png', name:'三视图'},
+          {src:'img/三视图.png', name:'三视图'},
+          {src:'img/陈曦-形象照6.jpg', name:'形象照'},
+        ]
+      }
+    ]
+  },
 ];
 
+// ── State ──
 const params = new URLSearchParams(window.location.search);
 const modelId = parseInt(params.get('model')) || 1;
 let curModel = MODELS.find(function(m){ return m.id === modelId; }) || MODELS[0];
+let curLookIdx = 0; // index into curModel.makeupLooks
+let tplEditing = false;
+let photoEditing = false;
+let delSelected = new Set();
+let lookEditing = false; // whether the look bar is in "manage" mode
+let editingLookId = null; // if editing an existing look name
+let pendingDelLookIdx = null; // for delete confirmation
 
-document.getElementById('ws-model-name').textContent = curModel.name;
-
-const TPLS = [
-  {id:1, name:'三视图', grad:'linear-gradient(160deg,#1a1a2e,#312e81)', av:'📐'},
-];
-var editing = false;
-var photoEditing = false;
-var delSelected = new Set();
-
-function renderTpls() {
-  document.getElementById('tpl-row').innerHTML =
-    TPLS.map(function(t){
-      var click = editing ? '' : 'window.location.href=\'s7-model-workflow.html\'';
-      return '<div class="tc" onclick="' + click + '">'
-        + '<button class="tc-del" onclick="deleteTpl(' + t.id + ');event.stopPropagation()">✕</button>'
-        + '<div class="tc-name">' + t.name + '</div>'
-        + '</div>';
-    }).join('') +
-    '<div class="tc tc-add" onclick="window.location.href=&quot;s6-new-workflow.html&quot;">'
-      + '<span style="font-size:22px">+</span>'
-      + '<span style="font-size:11px">新建</span>'
-    + '</div>';
-  if (editing) document.getElementById('tpl-row').classList.add('editing');
-  else document.getElementById('tpl-row').classList.remove('editing');
+// ── Helpers ──
+function curLook() {
+  return curModel.makeupLooks[curLookIdx];
 }
 
-function toggleEdit() {
-  editing = !editing;
-  document.getElementById('tpl-manage').textContent = editing ? '取消' : '管理';
+function nextLookId() {
+  var maxId = 0;
+  curModel.makeupLooks.forEach(function(l){ if (l.id > maxId) maxId = l.id; });
+  return maxId + 1;
+}
+
+// ── Render Look Bar ──
+function renderLookBar() {
+  var bar = document.getElementById('look-bar');
+  var tabs = curModel.makeupLooks.map(function(look, idx){
+    var isActive = idx === curLookIdx;
+    var tabClick = lookEditing ? 'openLookModal(' + look.id + ')' : 'switchLook(' + idx + ')';
+    return '<div class="look-tab' + (isActive ? ' active' : '') + '" onclick="' + tabClick + '">'
+      + look.name
+      + '<button class="look-tab-del" onclick="askDeleteLook(' + idx + ');event.stopPropagation()" title="删除妆造">✕</button>'
+      + '</div>';
+  }).join('');
+
+  var addBtn = '<div class="look-tab-add" onclick="openLookModal()" title="新建妆造">+</div>';
+
+  var actions = '<div class="look-bar-actions">'
+    + '<span class="look-bar-hint">点击 ✕ 删除妆造</span>'
+    + '<span class="lk-act" id="look-manage-btn" onclick="toggleLookEdit()">' + (lookEditing ? '完成' : '管理') + '</span>'
+    + '</div>';
+
+  bar.innerHTML = tabs + addBtn + actions;
+  if (lookEditing) bar.classList.add('editing');
+  else bar.classList.remove('editing');
+}
+
+function switchLook(idx) {
+  if (lookEditing) return;
+  curLookIdx = idx;
+  tplEditing = false;
+  photoEditing = false;
+  delSelected.clear();
+  renderAll();
+}
+
+function toggleLookEdit() {
+  lookEditing = !lookEditing;
+  renderLookBar();
+}
+
+// ── Look CRUD ──
+function openLookModal(lookId) {
+  editingLookId = lookId || null;
+  var modal = document.getElementById('look-modal-overlay');
+  var title = document.getElementById('look-modal-title');
+  var sub = document.getElementById('look-modal-sub');
+  var inp = document.getElementById('look-name-inp');
+  var btn = document.getElementById('look-confirm-btn');
+
+  document.getElementById('look-modal-model').textContent = curModel.name;
+
+  if (lookId) {
+    title.textContent = '重命名妆造';
+    var look = curModel.makeupLooks.find(function(l){ return l.id === lookId; });
+    inp.value = look ? look.name : '';
+    btn.textContent = '保存';
+  } else {
+    title.textContent = '新建妆造';
+    inp.value = '';
+    btn.textContent = '创建';
+  }
+  modal.classList.add('show');
+  setTimeout(function(){ inp.focus(); }, 100);
+}
+
+function closeLookModal(e) {
+  if (e && e.target !== document.getElementById('look-modal-overlay')) return;
+  document.getElementById('look-modal-overlay').classList.remove('show');
+  editingLookId = null;
+}
+
+function confirmLook() {
+  var name = document.getElementById('look-name-inp').value.trim();
+  if (!name) { alert('请输入妆造名称'); return; }
+
+  if (editingLookId) {
+    var look = curModel.makeupLooks.find(function(l){ return l.id === editingLookId; });
+    if (look) look.name = name;
+  } else {
+    curModel.makeupLooks.push({
+      id: nextLookId(),
+      name: name,
+      workflows: [],
+      photos: []
+    });
+    curLookIdx = curModel.makeupLooks.length - 1;
+  }
+  closeLookModal();
+  renderAll();
+}
+
+// Delete look
+function askDeleteLook(idx) {
+  var look = curModel.makeupLooks[idx];
+  if (!look) return;
+  // Don't allow deleting the last look
+  if (curModel.makeupLooks.length <= 1) {
+    alert('至少保留一个妆造方案');
+    return;
+  }
+  pendingDelLookIdx = idx;
+  document.getElementById('del-look-name').textContent = look.name;
+  document.getElementById('del-look-overlay').classList.add('show');
+}
+
+function closeDelLookModal(e) {
+  if (e && e.target !== document.getElementById('del-look-overlay')) return;
+  document.getElementById('del-look-overlay').classList.remove('show');
+  pendingDelLookIdx = null;
+}
+
+function confirmDeleteLook() {
+  if (pendingDelLookIdx === null) return;
+  curModel.makeupLooks.splice(pendingDelLookIdx, 1);
+  if (curLookIdx >= curModel.makeupLooks.length) curLookIdx = curModel.makeupLooks.length - 1;
+  if (curLookIdx < 0) curLookIdx = 0;
+  pendingDelLookIdx = null;
+  document.getElementById('del-look-overlay').classList.remove('show');
+  if (lookEditing) { lookEditing = false; }
+  tplEditing = false;
+  photoEditing = false;
+  delSelected.clear();
+  renderAll();
+}
+
+// Escape closes modals
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') {
+    closeLookModal();
+    closeDelLookModal();
+    closeUploadModal();
+  }
+});
+
+// ── Render Workflows ──
+function renderTpls() {
+  var look = curLook();
+  var workflows = look.workflows || [];
+  var html = '';
+
+  html = workflows.map(function(t){
+    var click = tplEditing ? '' : 'goWorkflow(' + t.id + ')';
+    return '<div class="tc" onclick="' + click + '">'
+      + '<button class="tc-del" onclick="deleteTpl(' + t.id + ');event.stopPropagation()">✕</button>'
+      + '<div class="tc-name">' + t.name + '</div>'
+      + '</div>';
+  }).join('') +
+  '<div class="tc tc-add" onclick="goNewWorkflow()">'
+    + '<span style="font-size:22px">+</span>'
+    + '<span style="font-size:11px">新建工作流</span>'
+  + '</div>';
+
+  document.getElementById('tpl-row').innerHTML = html;
+  if (tplEditing) document.getElementById('tpl-row').classList.add('editing');
+  else document.getElementById('tpl-row').classList.remove('editing');
+  document.getElementById('tpl-manage').textContent = tplEditing ? '取消' : '管理';
+}
+
+function toggleTplEdit() {
+  tplEditing = !tplEditing;
   renderTpls();
+}
+
+function goNewWorkflow() {
+  window.location.href = 's6-new-workflow.html?model=' + curModel.id + '&look=' + curLook().id;
+}
+
+function goWorkflow(wfId) {
+  window.location.href = 's7-model-workflow.html?model=' + curModel.id + '&look=' + curLook().id + '&workflow=' + wfId;
 }
 
 function deleteTpl(id) {
   if (!confirm('确定要删除这个工作流模板吗？')) return;
-  var idx = TPLS.findIndex(function(t){ return t.id === id; });
-  if (idx !== -1) TPLS.splice(idx, 1);
+  var look = curLook();
+  var idx = look.workflows.findIndex(function(t){ return t.id === id; });
+  if (idx !== -1) look.workflows.splice(idx, 1);
   renderTpls();
 }
 
-// Back to landing
+// ── Render Photos ──
+function renderPhotos() {
+  var look = curLook();
+  var photos = look.photos || [];
+  var grid = document.getElementById('model-photo-grid');
+  var html = '';
+
+  var addHtml = '<div class="imgc" style="border:2px dashed var(--border2);cursor:pointer;background:#fff;color:var(--text3)"'
+    + ' onmouseenter="this.style.color=\'var(--purple)\';this.style.background=\'var(--purpleDim)\'"'
+    + ' onmouseleave="this.style.color=\'var(--text3)\';this.style.background=\'#fff\'"'
+    + ' onclick="openUploadModal()">'
+    + '<div class="img-th" style="display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;background:#fff">'
+    + '<span style="font-size:22px">+</span>'
+    + '<span style="font-size:11px">添加照片</span>'
+    + '</div>'
+    + '<div class="img-ft" style="visibility:hidden"><span class="img-src">.</span></div>'
+    + '</div>';
+
+  html = addHtml + photos.map(function(photo, idx){
+      var isSel = delSelected.has(idx);
+      var chk = photoEditing ? '<div class="chk">✓</div>' : '';
+      var click = photoEditing ? 'toggleDelSelect(' + idx + ')' : '';
+      return '<div class="imgc' + (isSel ? ' on' : '') + '" style="position:relative" onclick="' + click + '">'
+        + '<div class="img-th">'
+        + '<img class="img-cover" src="' + photo.src + '" alt="" onclick="openLb(\'' + photo.src + '\');event.stopPropagation()">'
+        + '</div>'
+        + '<div class="img-ft">'
+        + '<span class="img-src" onclick="startRename(' + idx + ');event.stopPropagation()" title="点击重命名">' + photo.name + '</span>'
+        + chk
+        + '</div>'
+        + '</div>';
+    }).join('');
+
+  grid.innerHTML = html;
+
+  if (photoEditing) grid.classList.add('photo-editing');
+  else grid.classList.remove('photo-editing');
+
+  // Update delete bar
+  var delBar = document.getElementById('del-bar');
+  if (delSelected.size > 0) {
+    delBar.classList.add('on');
+    document.getElementById('del-cnt').textContent = delSelected.size;
+  } else {
+    delBar.classList.remove('on');
+  }
+}
+
+function togglePhotoEdit() {
+  photoEditing = !photoEditing;
+  delSelected.clear();
+  renderPhotos();
+}
+
+function toggleDelSelect(idx) {
+  if (delSelected.has(idx)) delSelected.delete(idx);
+  else delSelected.add(idx);
+  renderPhotos();
+}
+
+function clearDelSelection() {
+  delSelected.clear();
+  renderPhotos();
+}
+
+function startRename(idx) {
+  if (!photoEditing) return;
+  var look = curLook();
+  var photo = look.photos[idx];
+  var grid = document.getElementById('model-photo-grid');
+  var imgc = grid.querySelectorAll('.imgc')[idx + 1]; // +1 to skip the add button
+  var span = imgc.querySelector('.img-src');
+  var oldName = photo.name;
+  span.innerHTML = '<input class="img-src-inp" value="' + oldName.replace(/"/g, '&quot;') + '" data-idx="' + idx + '" data-old="' + oldName.replace(/"/g, '&quot;') + '">';
+  var inp = span.querySelector('input');
+  inp.focus();
+  inp.select();
+  inp.addEventListener('blur', function(){ finishRename(inp); });
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter') { inp.blur(); }
+    if (e.key === 'Escape') { inp.value = inp.dataset.old; inp.blur(); }
+  });
+}
+
+function finishRename(inp) {
+  var idx = parseInt(inp.dataset.idx);
+  var newName = inp.value.trim();
+  if (!newName) newName = inp.dataset.old;
+  var look = curLook();
+  look.photos[idx].name = newName;
+  renderPhotos();
+}
+
+function deleteSelected() {
+  if (!delSelected.size) return;
+  if (!confirm('确定删除所选 ' + delSelected.size + ' 张照片吗？')) return;
+  var look = curLook();
+  var indices = Array.from(delSelected).sort(function(a,b){ return b - a; });
+  indices.forEach(function(i){ look.photos.splice(i, 1); });
+  delSelected.clear();
+  renderPhotos();
+}
+
+// ── Header ──
+document.getElementById('ws-model-name').textContent = curModel.name;
 document.getElementById('ws-model-name').addEventListener('click', function(){
   window.location.href = 's1-landing.html';
 });
 
-// Lightbox
+// ── Lightbox ──
 function openLb(src) {
   document.getElementById('lb-img').src = src;
   document.getElementById('lb-img').dataset.src = src;
@@ -302,78 +677,13 @@ function downloadLbImg() {
 }
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
 
-// Render photos
-function renderPhotos() {
-  var grid = document.getElementById('model-photo-grid');
-  var addHtml = '<div class="imgc" style="border:2px dashed var(--border2);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;cursor:pointer;background:#fff;color:var(--text3)"'
-    + ' onmouseenter="this.style.color=\'var(--purple)\';this.style.background=\'var(--purpleDim)\'"'
-    + ' onmouseleave="this.style.color=\'var(--text3)\';this.style.background=\'#fff\'"'
-    + ' onclick="openUploadModal()">'
-    + '<span style="font-size:22px">+</span>'
-    + '<span style="font-size:11px">添加照片</span>'
-    + '<div class="img-ft" style="visibility:hidden"><span class="img-src">.</span></div>'
-    + '</div>';
-  grid.innerHTML = addHtml + curModel.photos.map(function(src, idx){
-    var isSel = delSelected.has(idx);
-    var chk = photoEditing ? '<div class="chk">✓</div>' : '';
-    var click = photoEditing ? 'toggleDelSelect(' + idx + ')' : '';
-    return '<div class="imgc' + (isSel ? ' on' : '') + '" style="position:relative" onclick="' + click + '">'
-      + '<div class="img-th">'
-      + '<img class="img-cover" src="' + src + '" alt="" onclick="openLb(\'' + src + '\');event.stopPropagation()">'
-      + '</div>'
-      + '<div class="img-ft">'
-      + '<span class="img-src">' + (['全视角','三视图','原片'][idx] || '照片' + (idx + 1)) + '</span>'
-      + chk
-      + '</div>'
-      + '</div>';
-  }).join('');
-
-  if (photoEditing) grid.classList.add('photo-editing');
-  else grid.classList.remove('photo-editing');
-
-  // Update delete bar
-  var delBar = document.getElementById('del-bar');
-  if (delSelected.size > 0) {
-    delBar.classList.add('on');
-    document.getElementById('del-cnt').textContent = delSelected.size;
-  } else {
-    delBar.classList.remove('on');
-  }
-}
-
-function togglePhotoEdit() {
-  photoEditing = !photoEditing;
-  delSelected.clear();
-  document.getElementById('photo-manage').textContent = photoEditing ? '取消' : '管理';
-  renderPhotos();
-}
-
-function toggleDelSelect(idx) {
-  if (delSelected.has(idx)) delSelected.delete(idx);
-  else delSelected.add(idx);
-  renderPhotos();
-}
-
-function clearDelSelection() {
-  delSelected.clear();
-  renderPhotos();
-}
-
-function deleteSelected() {
-  if (!delSelected.size) return;
-  if (!confirm('确定删除所选 ' + delSelected.size + ' 张照片吗？')) return;
-  var indices = Array.from(delSelected).sort(function(a,b){ return b - a; });
-  indices.forEach(function(i){ curModel.photos.splice(i, 1); });
-  delSelected.clear();
-  renderPhotos();
-}
-
-
+// ── Upload ──
 let pendingUploads = [];
 
 function openUploadModal() {
   pendingUploads = [];
   renderUploadPreview();
+  document.getElementById('upload-look-label').textContent = curLook().name;
   document.getElementById('upload-overlay').classList.add('show');
   document.getElementById('upload-file-input').value = '';
 }
@@ -439,8 +749,9 @@ function removePending(i) {
 
 function confirmUpload() {
   if (!pendingUploads.length) return;
+  var look = curLook();
   pendingUploads.forEach(function(src) {
-    curModel.photos.push(src);
+    look.photos.push({src: src, name: '照片' + (look.photos.length + 1)});
   });
   pendingUploads = [];
   document.getElementById('upload-overlay').classList.remove('show');
@@ -469,18 +780,8 @@ document.addEventListener('paste', function(e) {
   if (hasImage) e.preventDefault();
 });
 
-// Close upload modal with Escape
-document.addEventListener('keydown', function(e) {
-  if (e.key === 'Escape') {
-    var overlay = document.getElementById('upload-overlay');
-    if (overlay.classList.contains('show')) {
-      closeUploadModal();
-    }
-  }
-});
-
+// ── Save ──
 function saveModelAssets() {
-  // In a real app, this would persist to backend
   var btn = document.querySelector('.hdr-r .bp');
   var orig = btn.textContent;
   btn.textContent = '✓ 已保存';
@@ -488,9 +789,15 @@ function saveModelAssets() {
   setTimeout(function(){ btn.textContent = orig; btn.style.background = ''; }, 1500);
 }
 
-// Init
-renderTpls();
-renderPhotos();
+// ── Render All ──
+function renderAll() {
+  renderLookBar();
+  renderTpls();
+  renderPhotos();
+}
+
+// ── Init ──
+renderAll();
 </script>
 </body>
 </html>
