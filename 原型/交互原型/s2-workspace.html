@@ -66,6 +66,23 @@ body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans G
 .sec-link{margin-left:auto;font-size:13px;color:var(--purple);cursor:pointer;font-weight:600}
 .sec-link:hover{text-decoration:underline}
 
+/* Selected Images Bar */
+.sel-bar{display:flex;align-items:center;gap:8px;padding:8px 12px;
+  background:var(--bg1);border:1.5px solid var(--green);border-radius:var(--r);
+  margin-bottom:14px;overflow-x:auto;flex-wrap:wrap}
+.sel-bar-title{font-size:11px;color:var(--text2);font-weight:600;white-space:nowrap;flex-shrink:0}
+.sel-bar-thumb{width:44px;height:58px;border-radius:6px;overflow:hidden;
+  border:2px solid var(--green);position:relative;flex-shrink:0}
+.sel-bar-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.sel-bar-thumb .num{position:absolute;top:2px;left:2px;
+  width:18px;height:18px;border-radius:50%;background:var(--green);
+  color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.sel-bar-thumb .rm-num{position:absolute;top:2px;right:2px;
+  width:15px;height:15px;border-radius:50%;background:rgba(0,0,0,.5);
+  color:#fff;font-size:8px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;border:none;line-height:1}
+.sel-bar-thumb .rm-num:hover{background:rgba(239,68,68,.85)}
+
 /* Step 1: Image Grid */
 .date-group{margin-bottom:16px}
 .date-hd{font-size:12px;font-weight:700;color:var(--text2);margin-bottom:8px;padding-left:2px}
@@ -84,7 +101,7 @@ img.img-cover{width:100%;height:100%;object-fit:cover;display:block;position:abs
 .img-src{font-size:10px;color:var(--text3);line-height:1.6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
 .sel-chk{width:18px;height:18px;border-radius:50%;
   background:#d0d0d6;color:#fff;display:flex;align-items:center;justify-content:center;
-  font-size:9px;font-weight:700;flex-shrink:0;margin-left:auto}
+  font-size:10px;font-weight:700;flex-shrink:0;margin-left:auto}
 .imgc.sel .sel-chk{background:var(--green)}
 .photo-editing .imgc .sel-chk{background:#d0d0d6;color:var(--text2)}
 .photo-editing .imgc.sel .sel-chk{background:var(--green);color:#fff}
@@ -125,15 +142,35 @@ img.img-cover{width:100%;height:100%;object-fit:cover;display:block;position:abs
 @keyframes spin{to{transform:rotate(360deg)}}
 .result-loading-text{font-size:14px;font-weight:600;color:var(--text2);margin-bottom:6px}
 .result-loading-sub{font-size:11px}
-.result-img-wrap{border-radius:var(--r);overflow:hidden;
-  box-shadow:0 4px 20px rgba(0,0,0,.1);cursor:zoom-in;display:flex;align-items:center;justify-content:center}
-.result-img-wrap img{max-width:60vw;max-height:50vh;width:auto;height:auto;object-fit:contain;display:block;background:#f5f5f5}
-.result-info{text-align:center;margin-top:14px;font-size:12px;color:var(--text2)}
+.result-grid{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;padding:24px}
+.result-card{display:flex;flex-direction:column;background:var(--bg1);
+  border-radius:var(--r);overflow:hidden;
+  box-shadow:0 2px 12px rgba(0,0,0,.08);transition:.2s}
+.result-card:hover{box-shadow:0 4px 20px rgba(0,0,0,.12)}
+.result-card .rc-body{display:flex;flex-direction:column;align-items:center;padding:14px 14px 10px}
+.result-img-wrap{position:relative;border-radius:8px;overflow:hidden;
+  cursor:zoom-in;display:flex;align-items:center;justify-content:center}
+.result-img-wrap img{max-width:26vw;max-height:32vh;width:auto;height:auto;object-fit:contain;display:block;background:#f5f5f5}
+.result-card-num{position:absolute;top:6px;left:6px;
+  width:22px;height:22px;border-radius:50%;background:var(--green);
+  color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;
+  z-index:4}
+.regen-overlay{position:absolute;inset:0;background:rgba(255,255,255,.75);
+  display:flex;align-items:center;justify-content:center;z-index:3}
+.regen-ring{width:28px;height:28px;border-radius:50%;border:3px solid var(--border2);
+  border-top-color:var(--purple);animation:spin .8s linear infinite}
+.result-info{text-align:center;margin-top:10px;font-size:12px;color:var(--text2)}
+.result-card-acts{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;
+  padding:8px 14px 10px;border-top:1px solid var(--border)}
+.result-card-acts label{cursor:pointer;display:flex;align-items:center;gap:4px;color:var(--text2);user-select:none}
+.result-card-acts label input{accent-color:var(--green);width:13px;height:13px;cursor:pointer}
+.result-card-wf{color:var(--purple);cursor:pointer;font-weight:600;font-size:11px}
+.result-card-wf:hover{text-decoration:underline}
 
 /* Bottom Bar */
 .fab{background:var(--bg1);border-top:1px solid var(--border);
-  padding:11px 22px;display:flex;align-items:center;justify-content:center;gap:14px;
-  box-shadow:0 -2px 12px rgba(0,0,0,.05);flex-shrink:0}
+  padding:0 22px;display:flex;align-items:center;justify-content:center;gap:14px;
+  box-shadow:0 -2px 12px rgba(0,0,0,.05);flex-shrink:0;height:52px;min-height:52px}
 .fab .btn-next-main{padding:10px 28px;font-size:14px}
 .fab-left{margin-right:auto;display:flex;gap:8px}
 .fab-right{margin-left:auto;display:flex;gap:8px}
@@ -204,7 +241,7 @@ img.img-cover{width:100%;height:100%;object-fit:cover;display:block;position:abs
       <span class="muted bc-lnk">· 生成图文内容</span>
     </div>
     <div class="hdr-r">
-      <button class="btn sm" style="background:#16a34a;color:#fff" onclick="window.location.href='s9-content-manage.html'">内容管理</button>
+      <button class="btn sm" style="background:#16a34a;color:#fff" onclick="window.open('s9-content-manage.html','_blank')">内容管理</button>
     </div>
   </div>
 
@@ -368,7 +405,7 @@ let nextImgId = 1;
 
 // ── State ──
 let step = 1;
-let selImgId = null;
+let selImgIds = [];     // max 10, ordered by selection time
 let selModelId = null;
 let selLookId = null;
 let selLookImg = null; // index of selected photo within the look
@@ -421,7 +458,7 @@ function goStep(s) {
 }
 
 function canAdvance() {
-  if (step === 1) return selImgId !== null;
+  if (step === 1) return selImgIds.length > 0;
   if (step === 2) return selModelId !== null && selLookId !== null && selLookImg !== null;
   if (step === 3) return selWfId !== null;
   return false;
@@ -430,7 +467,7 @@ function canAdvance() {
 function prevStep() {
   if (genLoading) return;
   if (step > 1) {
-    if (step === 4) { genResult = null; genLoading = false; }
+    if (step === 4) { genResultsArr = []; genLoading = false; }
     step--;
     renderAll();
   }
@@ -468,9 +505,19 @@ function renderStep1() {
     + '</div>';
 
   function renderCard(img) {
-    var isSel = photoEditing ? delSelected.has(img.id) : (selImgId === img.id);
+    var isSel = photoEditing ? delSelected.has(img.id) : (selImgIds.indexOf(img.id) !== -1);
     var click = photoEditing ? 'toggleDelSelect(' + img.id + ')' : 'step1Select(' + img.id + ')';
     var delBtn = photoEditing ? '<button class="img-del" onclick="delSelected.clear();delSelected.add(' + img.id + ');deleteSelected();event.stopPropagation()">✕</button>' : '';
+
+    // Checkmark content: ✓ for photoEditing, order number for normal select
+    var chkContent = '';
+    if (photoEditing) {
+      chkContent = '✓';
+    } else {
+      var selIdx = selImgIds.indexOf(img.id);
+      chkContent = selIdx !== -1 ? (selIdx + 1) : '';
+    }
+
     return '<div class="imgc' + (isSel ? ' sel' : '') + '" onclick="' + click + '">'
       + delBtn
       + '<div class="img-th" style="background:' + img.bg + '">'
@@ -478,7 +525,7 @@ function renderStep1() {
       + '</div>'
       + '<div class="img-ft">'
       + '<span class="img-src">' + img.src + '</span>'
-      + '<div class="sel-chk">' + (photoEditing ? '✓' : (selImgId === img.id ? '✓' : '')) + '</div>'
+      + '<div class="sel-chk">' + chkContent + '</div>'
       + '</div>'
       + '</div>';
   }
@@ -506,6 +553,22 @@ function renderStep1() {
     + '<h3>样图图库</h3>'
     + '<span class="sec-link" id="photo-manage" onclick="togglePhotoEdit()">' + (photoEditing ? '取消' : '管理') + '</span>'
     + '</div>';
+
+  // Selected images bar (only in non-editing mode)
+  if (!photoEditing && selImgIds.length > 0) {
+    html += '<div class="sel-bar">';
+    html += '<span class="sel-bar-title">已选 ' + selImgIds.length + '/10：</span>';
+    selImgIds.forEach(function(id, idx) {
+      var img = IMGS.find(function(x){return x.id === id});
+      if (!img) return;
+      html += '<div class="sel-bar-thumb">';
+      html += '<img src="' + img.img + '" alt="">';
+      html += '<span class="num">' + (idx + 1) + '</span>';
+      html += '<button class="rm-num" onclick="step1RemoveSel(' + id + ');event.stopPropagation()">✕</button>';
+      html += '</div>';
+    });
+    html += '</div>';
+  }
 
   showDates.forEach(function(date, idx) {
     var imgs = groups[date];
@@ -540,7 +603,21 @@ function loadMoreDays() {
 }
 
 function step1Select(id) {
-  selImgId = (selImgId === id) ? null : id;
+  var idx = selImgIds.indexOf(id);
+  if (idx !== -1) {
+    // Deselect
+    selImgIds.splice(idx, 1);
+  } else {
+    // Select (max 10)
+    if (selImgIds.length >= 10) return;
+    selImgIds.push(id);
+  }
+  renderAll();
+}
+
+function step1RemoveSel(id) {
+  var idx = selImgIds.indexOf(id);
+  if (idx !== -1) selImgIds.splice(idx, 1);
   renderAll();
 }
 
@@ -575,7 +652,8 @@ function closeDelConfirm() {
 
 function confirmDelete() {
   IMGS = IMGS.filter(function(img){ return !delSelected.has(img.id); });
-  if (selImgId && delSelected.has(selImgId)) selImgId = null;
+  // Also remove from selection if deleted
+  selImgIds = selImgIds.filter(function(id){ return !delSelected.has(id); });
   delSelected.clear();
   document.getElementById('del-confirm-overlay').classList.remove('show');
   photoEditing = false;
@@ -656,8 +734,9 @@ function step3Select(id) {
 }
 
 // ── Step 4: Results ──
-var genResult = null;   // {img, title}
+var genResultsArr = [];   // [{img, title, imgId}]
 var genLoading = false;
+var selResultIndices = new Set();  // indices of selected results in genResultsArr
 
 function genResults() {
   var wf = getSelectedWorkflow();
@@ -665,8 +744,21 @@ function genResults() {
   var now = new Date();
   var ts = String(now.getMonth()+1).padStart(2,'0') + String(now.getDate()).padStart(2,'0')
     + String(now.getHours()).padStart(2,'0') + String(now.getMinutes()).padStart(2,'0');
-  var img = IMGS.find(function(x){return x.id === selImgId});
-  genResult = {img: img ? img.img : 'img/样图1.jpg', title: ts + wfName};
+  var total = selImgIds.length;
+  genResultsArr = selImgIds.map(function(imgId, idx) {
+    var img = IMGS.find(function(x){return x.id === imgId});
+    var suffix = total > 1 ? ' (' + (idx+1) + '/' + total + ')' : '';
+    return {
+      img: img ? img.img : 'img/样图1.jpg',
+      title: ts + wfName + suffix,
+      imgId: imgId,
+      regening: false
+    };
+  });
+  selResultIndices.clear();
+  // Auto-select all results
+  for (var k = 0; k < genResultsArr.length; k++) selResultIndices.add(k);
+  selResultIndices.clear();
   genLoading = true;
   // Simulate loading
   setTimeout(function() {
@@ -688,51 +780,107 @@ function renderStep4() {
       + '<div class="result-loading">'
       + '<div class="result-spinner"></div>'
       + '<div class="result-loading-text">正在生成中...</div>'
-      + '<div class="result-loading-sub">AI 正在为您生成内容，请稍候</div>'
+      + '<div class="result-loading-sub">AI 正在为您生成 ' + selImgIds.length + ' 组内容，请稍候</div>'
       + '</div></div>';
   }
-  if (!genResult) {
+  if (!genResultsArr.length) {
     return '<div style="text-align:center;color:var(--text3)"><div style="font-size:48px;margin-bottom:12px">📭</div><p style="font-size:13px">暂无生成结果</p></div>';
   }
-  return '<div style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px">'
-    + '<div class="result-img-wrap" onclick="openLb(\'' + genResult.img + '\')">'
-    + '<img src="' + genResult.img + '" alt="">'
-    + '</div>'
-    + '<div class="result-info">' + genResult.title + '</div>'
-    + '</div>';
+  var html = '<div class="result-grid">';
+  var wf = getSelectedWorkflow();
+  var wfName = wf ? wf.name : '工作流';
+  genResultsArr.forEach(function(r, i) {
+    var checked = selResultIndices.has(i) ? ' checked' : '';
+    var isRegening = r.regening === true;
+    html += '<div class="result-card">';
+    html += '<div class="rc-body">';
+    html += '<div class="result-img-wrap" onclick="' + (isRegening ? '' : "openLb('" + r.img + "')") + '">';
+    html += '<img src="' + r.img + '" alt="" style="' + (isRegening ? 'opacity:.35' : '') + '">';
+    if (isRegening) {
+      html += '<div class="regen-overlay"><div class="regen-ring"></div></div>';
+    }
+    html += '</div>';
+    html += '<div class="result-info">' + r.title + '</div>';
+    html += '</div>';
+    html += '<div class="result-card-acts">';
+    html += '<label onclick="event.stopPropagation()"><input type="checkbox"' + checked + ' onchange="toggleResultSelect(' + i + ',this.checked)"' + (isRegening ? ' disabled' : '') + '> 选择</label>';
+    html += '<span class="result-card-wf" onclick="enterWfFromResult(' + i + ')">' + wfName + ' →</span>';
+    html += '</div>';
+    html += '</div>';
+  });
+  html += '</div>';
+  return html;
 }
 
 
 function saveToContent() {
-  if (!genResult) return;
+  if (!selResultIndices.size) return;
   var container = document.getElementById('toast-container');
   var toast = document.createElement('div');
   toast.className = 'toast';
+  var count = selResultIndices.size;
   var link = document.createElement('span');
   link.className = 'toast-link';
   link.textContent = '查看 →';
   link.onclick = function(){ window.open('s9-content-manage.html?model=' + (selModelId || 1), '_blank'); };
-  toast.appendChild(document.createTextNode('✓ 已保存至内容列表 '));
+  toast.appendChild(document.createTextNode('✓ 已保存 ' + count + ' 组内容至内容列表 '));
   toast.appendChild(link);
   container.appendChild(toast);
   setTimeout(function(){ toast.remove(); }, 4000);
 }
 
-function regenResult() {
-  genLoading = true;
-  genResult = null;
+function toggleResultSelect(idx, checked) {
+  if (checked) selResultIndices.add(idx);
+  else selResultIndices.delete(idx);
+  renderFab();
+}
+
+function selectAllResults() {
+  selResultIndices.clear();
+  for (var i = 0; i < genResultsArr.length; i++) selResultIndices.add(i);
   renderAll();
+}
+
+function deselectAllResults() {
+  selResultIndices.clear();
+  renderAll();
+}
+
+function enterWfFromResult(idx) {
+  var r = genResultsArr[idx];
+  if (!r) return;
+  window.open('s3-workflow.html?model=' + (selModelId || 1) + '&img=' + (r.imgId || selImgIds[0]) + '&tpl=1', '_blank');
+}
+
+function regenResult() {
+  var selIndices = Array.from(selResultIndices).sort(function(a,b){return a-b;});
+  if (!selIndices.length) return;
+
+  // Mark selected cards as regening with order numbers
+  selIndices.forEach(function(idx, n) {
+    genResultsArr[idx].regening = true;
+    genResultsArr[idx].regenNum = n + 1;
+  });
+  renderAll();
+
   setTimeout(function() {
     var wf = getSelectedWorkflow();
     var wfName = wf ? wf.name : '生成';
     var now = new Date();
     var ts = String(now.getMonth()+1).padStart(2,'0') + String(now.getDate()).padStart(2,'0')
       + String(now.getHours()).padStart(2,'0') + String(now.getMinutes()).padStart(2,'0');
-    var img = IMGS.find(function(x){return x.id === selImgId});
-    genResult = {img: img ? img.img : 'img/样图1.jpg', title: ts + wfName};
-    genLoading = false;
+    var total = selIndices.length;
+    selIndices.forEach(function(oldIdx, n) {
+      var img = IMGS.find(function(x){return x.id === genResultsArr[oldIdx].imgId});
+      var suffix = total > 1 ? ' (' + (n+1) + '/' + total + ')' : '';
+      genResultsArr[oldIdx].img = img ? img.img : 'img/样图1.jpg';
+      genResultsArr[oldIdx].title = ts + wfName + suffix;
+      genResultsArr[oldIdx].regening = false;
+      genResultsArr[oldIdx].regenNum = n + 1;
+    });
+    // selResultIndices stays the same
     renderAll();
-  }, 2000);
+  }, 2500);
 }
 
 // ── Bottom Bar ──
@@ -762,43 +910,106 @@ function renderFab() {
     nextBtn.disabled = selWfId === null;
     nextBtn.parentElement.style.justifyContent = 'center';
   } else if (step === 4) {
-    // Three buttons for step 4
+    // Step 4 buttons
     nextBtn.style.display = 'none';
     backBtn.style.display = '';
     backBtn.textContent = '上一步';
     backBtn.className = 'btn bs sm';
     backBtn.disabled = genLoading;
     var fab = document.getElementById('fab');
+    // Center group: 上一步 + 重新生成 + 保存
+    if (!document.getElementById('btn-group-center')) {
+      var cg = document.createElement('div');
+      cg.id = 'btn-group-center';
+      cg.style.cssText = 'position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center';
+      fab.appendChild(cg);
+    }
+    var cg = document.getElementById('btn-group-center');
+    // Move back button into center group
+    if (backBtn.parentElement !== cg) cg.appendChild(backBtn);
     if (!document.getElementById('btn-regenerate')) {
       var regen = document.createElement('button');
       regen.id = 'btn-regenerate';
-      regen.className = 'btn bp sm';
+      regen.className = 'btn bp';
+      regen.style.padding = '8px 18px';
+      regen.style.fontSize = '13px';
+      regen.style.marginLeft = '20px';
       regen.textContent = '重新生成';
       regen.onclick = regenResult;
-      fab.insertBefore(regen, nextBtn);
+      cg.appendChild(regen);
     }
     if (!document.getElementById('btn-save-content')) {
       var saveBtn = document.createElement('button');
       saveBtn.id = 'btn-save-content';
-      saveBtn.className = 'btn sm';
+      saveBtn.className = 'btn';
+      saveBtn.style.padding = '8px 18px';
+      saveBtn.style.fontSize = '13px';
+      saveBtn.style.marginLeft = '20px';
       saveBtn.style.background = '#16a34a';
       saveBtn.style.color = '#fff';
       saveBtn.textContent = '保存至内容列表';
       saveBtn.onclick = saveToContent;
-      fab.insertBefore(saveBtn, nextBtn);
+      cg.appendChild(saveBtn);
     }
-    document.getElementById('btn-regenerate').style.display = genLoading ? 'none' : '';
-    document.getElementById('btn-save-content').style.display = (genLoading || !genResult) ? 'none' : '';
-    
+    // All-select / deselect on the right
+    if (!document.getElementById('btn-select-all')) {
+      var selAllBtn = document.createElement('button');
+      selAllBtn.id = 'btn-select-all';
+      selAllBtn.className = 'btn bgh sm';
+      selAllBtn.textContent = '全选';
+      selAllBtn.style.fontSize = '11px';
+      selAllBtn.style.marginLeft = 'auto';
+      selAllBtn.onclick = function(){ selectAllResults(); };
+      fab.appendChild(selAllBtn);
+    }
+    if (!document.getElementById('btn-deselect-all')) {
+      var deselBtn = document.createElement('button');
+      deselBtn.id = 'btn-deselect-all';
+      deselBtn.className = 'btn bgh sm';
+      deselBtn.textContent = '取消全选';
+      deselBtn.style.fontSize = '11px';
+      deselBtn.onclick = function(){ deselectAllResults(); };
+      fab.appendChild(deselBtn);
+    }
+    var regenBtn = document.getElementById('btn-regenerate');
+    var anyRegening = genResultsArr.some(function(r){return r.regening;});
+    if (anyRegening) {
+      regenBtn.textContent = '生成中…';
+      regenBtn.disabled = true;
+    } else {
+      regenBtn.textContent = '重新生成 (' + selResultIndices.size + ')';
+      regenBtn.disabled = selResultIndices.size === 0;
+    }
+    var saveBtn = document.getElementById('btn-save-content');
+    saveBtn.textContent = '保存至内容列表 (' + selResultIndices.size + ')';
+    saveBtn.disabled = anyRegening || selResultIndices.size === 0;
+    document.getElementById('btn-select-all').style.display = anyRegening ? 'none' : '';
+    document.getElementById('btn-deselect-all').style.display = anyRegening ? 'none' : '';
+    backBtn.disabled = anyRegening;
+    cg.style.display = '';
+    fab.style.position = 'relative';
+
   } else {
     nextBtn.style.display = '';
     nextBtn.textContent = '下一步 →';
     nextBtn.disabled = !canAdvance();
     backBtn.textContent = '上一步';
     backBtn.className = 'btn bs sm';
+    // Move back button back to fab
+    var fab = document.getElementById('fab');
+    if (backBtn.parentElement.id !== 'fab') fab.appendChild(backBtn);
+    // Hide center group
+    var cg = document.getElementById('btn-group-center');
+    if (cg) cg.style.display = 'none';
     // Hide step 4 extra buttons
     var regen = document.getElementById('btn-regenerate');
     if (regen) regen.style.display = 'none';
+    var saveBtn = document.getElementById('btn-save-content');
+    if (saveBtn) saveBtn.style.display = 'none';
+    var selAll = document.getElementById('btn-select-all');
+    if (selAll) selAll.style.display = 'none';
+    var deselAll = document.getElementById('btn-deselect-all');
+    if (deselAll) deselAll.style.display = 'none';
   }
 }
 
